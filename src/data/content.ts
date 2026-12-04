@@ -1,4 +1,5 @@
 import photoMeta from "./photos.generated.json";
+import { projects as allProjectList } from "./projects";
 
 export const locales = ["en", "fr"] as const;
 export type Locale = (typeof locales)[number];
@@ -111,7 +112,7 @@ export const content = {
       frenchCv: "French CV",
       unavailable: "Coming soon",
       viewCaseStudy: "View Case Study",
-      viewLive: "Live Demo",
+      viewLive: "Go live",
       viewRepo: "Repository",
       backToProjects: "Back to Projects",
       emailMe: "Email Me",
@@ -144,7 +145,7 @@ export const content = {
       copyFailed: "Copy failed. Use the Contact page.",
       // TODO: confirm "4 team projects" (Stocky, Easy Klin, SmartQueue, Clinique) before publishing.
       counters: [
-        { value: 7, label: "projects" },
+        { value: allProjectList.length, label: "projects" },
         { value: 4, label: "team projects" },
         { value: 2, label: "languages" },
       ],
@@ -152,7 +153,7 @@ export const content = {
       marquee: ["FULL-STACK", "DEVOPS", "SAAS", "API DESIGN", "CI/CD"],
     },
     about: {
-      intro: "I design and ship real products, for real businesses.",
+      intro: "I design and build real products, for real businesses.",
       paragraphs: [
         "Full-stack and DevOps engineer based in Douala, Cameroon. I design and build web applications, APIs and business websites, and I handle deployment, so a product goes from idea to a secure, live service.",
         "Beyond engineering, I am an experienced mathematics tutor. Teaching sharpens how I explain technical ideas to clients and teammates, clearly and without jargon.",
@@ -163,7 +164,7 @@ export const content = {
         title: "Now",
         updated: "Updated Nov 2026",
         items: [
-          "Shipping SaaS products with small teams.",
+          "Building SaaS products with small teams.",
           "BTech year 3 at IUC: DevOps & Kubernetes, Network Management.",
           "Backend work on NestJS APIs.",
           "Building this portfolio.",
@@ -181,7 +182,7 @@ export const content = {
       canvasLabel: "Tech stack map. Each logo opens its level and the projects where I used it.",
       levels: {
         expert: { label: "Expert", hint: "daily use in production" },
-        advanced: { label: "Advanced", hint: "shipped real projects with it" },
+        advanced: { label: "Advanced", hint: "delivered real projects with it" },
         working: { label: "Working knowledge", hint: "used in course or side projects" },
       },
     },
@@ -206,6 +207,30 @@ export const content = {
       filterLabel: "Filter projects",
       filters: { all: "All", saas: "SaaS", client: "Client", team: "Team", devops: "DevOps" },
       emptyFilter: "No project in this filter yet.",
+      seeAll: "See all projects",
+      liveTitle: "Live",
+      buildingTitle: "In progress",
+      live: "Live",
+      building: "Building",
+      private: "private",
+      galleryTitle: "Screens",
+      galleryOpen: "Open screenshot",
+      galleryClose: "Close",
+      galleryPrev: "Previous screenshot",
+      galleryNext: "Next screenshot",
+      shotDesktop: "desktop",
+      shotMobile: "phone",
+      shotFull: "full page",
+    },
+    buildingPage: {
+      title: "Still building",
+      line: "This one is still in the workshop.",
+      done: "Already done",
+      caseStudy: "Read the case study",
+      seeLive: "See live projects",
+      contact: "Ask me about it",
+      status: "status: building",
+      notYet: "live: not yet",
     },
     projectDetail: {
       back: "All projects",
@@ -224,7 +249,7 @@ export const content = {
       diagramLabel: "Architecture diagram",
     },
     pipeline: {
-      title: "How I ship",
+      title: "From idea to launch",
       stages: [
         { key: "spec", title: "Spec", line: "I write the spec the client signs off.", proof: "cahier des charges · EN/FR" },
         { key: "erd", title: "ERD", line: "I model the data before any code.", proof: "entities · relations · constraints" },
@@ -406,7 +431,7 @@ export const content = {
       frenchCv: "CV français",
       unavailable: "Bientôt disponible",
       viewCaseStudy: "Voir l'étude de cas",
-      viewLive: "Démo en ligne",
+      viewLive: "Voir en ligne",
       viewRepo: "Dépôt",
       backToProjects: "Retour aux projets",
       emailMe: "Email",
@@ -438,7 +463,7 @@ export const content = {
       copied: "Copié ✓",
       copyFailed: "Copie impossible. Utilisez la page Contact.",
       counters: [
-        { value: 7, label: "projets" },
+        { value: allProjectList.length, label: "projets" },
         { value: 4, label: "projets d'équipe" },
         { value: 2, label: "langues" },
       ],
@@ -446,9 +471,9 @@ export const content = {
       marquee: ["FULL-STACK", "DEVOPS", "SAAS", "CONCEPTION D'API", "CI/CD"],
     },
     about: {
-      intro: "Je conçois et livre de vrais produits, pour de vraies entreprises.",
+      intro: "Je conçois et réalise de vrais produits, pour de vraies entreprises.",
       paragraphs: [
-        "Ingénieur full-stack et DevOps à Douala. Je conçois et développe des applications web, des APIs et des sites d'entreprise, puis je les déploie : de l'idée à un service sécurisé en ligne.",
+        "Ingénieur full-stack et DevOps à Douala. Je conçois et développe des applications web, des APIs et des sites d'entreprise, puis je les mets en ligne : de l'idée à un service sécurisé.",
         "Je suis aussi répétiteur de mathématiques expérimenté. Enseigner affine ma façon d'expliquer les idées techniques, clairement et sans jargon.",
       ],
       meta: "Douala, Cameroun · Ouvert au travail à distance · EN / FR",
@@ -457,7 +482,7 @@ export const content = {
         title: "En ce moment",
         updated: "Mis à jour nov. 2026",
         items: [
-          "Livraison de produits SaaS avec de petites équipes.",
+          "Création de produits SaaS avec de petites équipes.",
           "BTech 3e année à l'IUC : DevOps & Kubernetes, Administration réseau.",
           "Travail backend sur des APIs NestJS.",
           "Construction de ce portfolio.",
@@ -475,7 +500,7 @@ export const content = {
       canvasLabel: "Carte de la stack. Chaque logo ouvre son niveau et les projets où je l'ai utilisé.",
       levels: {
         expert: { label: "Expert", hint: "usage quotidien en production" },
-        advanced: { label: "Avancé", hint: "projets réels livrés avec" },
+        advanced: { label: "Avancé", hint: "utilisé dans de vrais projets mis en ligne" },
         working: { label: "Notions pratiques", hint: "utilisé en cours ou en projets perso" },
       },
     },
@@ -484,7 +509,7 @@ export const content = {
       items: [
         { icon: "lucide:blocks", short: true, title: "Architecture logicielle & conception de systèmes", proof: "Structure claire, conception centrée sur les données, systèmes qui peuvent grandir." },
         { icon: "lucide:file-text", short: false, title: "Besoins & spécifications", proof: "Des besoins clairs transformés en un plan validé par le client." },
-        { icon: "lucide:layout-dashboard", short: false, title: "Livraison agile par tickets", proof: "Une livraison organisée en cycles courts, avec des objectifs clairs." },
+        { icon: "lucide:layout-dashboard", short: false, title: "Méthode agile par tickets", proof: "Un travail organisé en cycles courts, avec des objectifs clairs." },
         { icon: "lucide:git-pull-request", short: true, title: "Revue de code & rigueur Git", proof: "Un code fiable et relu, prêt à être mis en production." },
         { icon: "lucide:flask-conical", short: false, title: "Développement test-first", proof: "Des fonctionnalités testées et fiables." },
         { icon: "lucide:users", short: true, title: "Leadership technique", proof: "Je dirige de petites équipes, du cadrage à la livraison." },
@@ -500,6 +525,30 @@ export const content = {
       filterLabel: "Filtrer les projets",
       filters: { all: "Tous", saas: "SaaS", client: "Client", team: "Équipe", devops: "DevOps" },
       emptyFilter: "Aucun projet dans ce filtre pour l'instant.",
+      seeAll: "Voir tous les projets",
+      liveTitle: "En ligne",
+      buildingTitle: "En cours",
+      live: "En ligne",
+      building: "En construction",
+      private: "privé",
+      galleryTitle: "Écrans",
+      galleryOpen: "Ouvrir la capture",
+      galleryClose: "Fermer",
+      galleryPrev: "Capture précédente",
+      galleryNext: "Capture suivante",
+      shotDesktop: "ordinateur",
+      shotMobile: "téléphone",
+      shotFull: "page entière",
+    },
+    buildingPage: {
+      title: "En construction",
+      line: "Ce projet est encore en atelier.",
+      done: "Déjà fait",
+      caseStudy: "Lire l'étude de cas",
+      seeLive: "Voir les projets en ligne",
+      contact: "M'en parler",
+      status: "statut : en construction",
+      notYet: "en ligne : pas encore",
     },
     projectDetail: {
       back: "Tous les projets",
@@ -518,7 +567,7 @@ export const content = {
       diagramLabel: "Schéma d'architecture",
     },
     pipeline: {
-      title: "Comment je livre",
+      title: "De l'idée au lancement",
       stages: [
         { key: "spec", title: "Spec", line: "Je rédige le cahier des charges que le client valide.", proof: "cahier des charges · EN/FR" },
         { key: "erd", title: "ERD", line: "Je modélise les données avant tout code.", proof: "entités · relations · contraintes" },
@@ -569,7 +618,7 @@ export const content = {
           line: "Tickets sur l'API NestJS avec tests, sur GitLab avec CI et SonarQube.",
           title: "Développeur backend (projet d'équipe)",
           place: "Easy Klin",
-          body: "Développeur backend sur l'API NestJS d'une plateforme de pressing multi-agences. GitLab auto-hébergé, sprints par tickets, rebase avant merge request, pipelines CI, quality gate SonarQube et développement guidé par les tests. Plusieurs tickets livrés (profil client avec adresses, logique de combinaison de services du catalogue, comptage des ventes) avec leurs tests.",
+          body: "Développeur backend sur l'API NestJS d'une plateforme de pressing multi-agences. GitLab auto-hébergé, sprints par tickets, rebase avant merge request, pipelines CI, quality gate SonarQube et développement guidé par les tests. Plusieurs tickets réalisés (profil client avec adresses, logique de combinaison de services du catalogue, comptage des ventes) avec leurs tests.",
         },
         {
           // TODO: add the start year of freelance work.
@@ -611,7 +660,7 @@ export const content = {
         {
           icon: "lucide:server",
           title: "DevOps & déploiement",
-          pitch: "Du code sur un ordinateur à un site sécurisé en ligne, avec livraison automatique.",
+          pitch: "Du code sur un ordinateur à un site sécurisé en ligne, avec mise en ligne automatique.",
           bullets: [
             "Conteneurs Docker",
             "Pipelines CI/CD",
@@ -680,7 +729,7 @@ export const content = {
   },
 } as const;
 
-export { projects, type Project, type Localized } from "./projects";
+export { projects, liveProjects, buildingProjects, type Project, type Localized } from "./projects";
 export { skillGroups, type Skill, type SkillGroup, type SkillLevel } from "./skills";
 
 // Logos for the second marquee row under the hero.
@@ -710,7 +759,7 @@ export function cutoutImage() {
   };
 }
 
-/** Lines of the deploy terminal under "How I ship". No numbers, nothing invented. */
+/** Lines of the deploy terminal under "From idea to launch". No numbers, nothing invented. */
 export const deployLog = {
   title: "forlan@prod: ~/portfolio",
   illustrative: false,

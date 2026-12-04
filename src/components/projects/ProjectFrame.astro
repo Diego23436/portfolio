@@ -1,6 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
-import type { Locale, Project } from "../../data/content";
+import { Picture } from "astro:assets";
+import { content, type Locale, type Project } from "../../data/content";
+import { coverShot, scrollableFull, shotsFor } from "../../data/shots";
 
 type Props = {
   project: Project;
@@ -8,27 +10,74 @@ type Props = {
   eager?: boolean;
   /** Show the stack strip that slides up on hover (tiles only). */
   stack?: boolean;
+  /** Small phone frame on the corner (large cards and the case study). */
+  phone?: boolean;
+  /** Slow scroll of the full-page shot on desktop hover. */
+  scroll?: boolean;
+  /** The `sizes` attribute: how wide the frame is on screen. */
+  sizes?: string;
 };
 
-const { project, lang, eager = false, stack = false } = Astro.props;
-const frameUrl = project.frameUrl ?? `nkforlan.tech/projects/${project.slug}`;
+const { project, lang, eager = false, stack = false, phone = false, scroll = false, sizes = "(min-width: 1024px) 40vw, 92vw" } = Astro.props;
+const p = content[lang].projects;
+const live = project.status === "live" && project.demoUrl;
+// The address bar shows the real domain, or "private" for work that is not online. Never a made-up URL.
+const host = live ? project.demoUrl!.replace(/^https?:\/\//, "").replace(/\/$/, "") : null;
+const cover = coverShot(project.slug);
+const shots = shotsFor(project.slug);
+const full = scroll ? scrollableFull(project.slug) : null;
+const mobile = phone ? shots.mobile : null;
+const loading = eager ? "eager" : "lazy";
 ---
 
-<div class="frame" transition:name={`project-cover-${project.slug}`}>
+<div class:list={["frame", { "frame--phone": mobile }]} transition:name={`project-cover-${project.slug}`}>
   <div class="frame-bar" aria-hidden="true">
     <i></i><i></i><i></i>
-    <span class="frame-url">{frameUrl}</span>
+    <span class="frame-url">
+      {host ?? (<><Icon name="lucide:lock" class="frame-lock" />{p.private}</>)}
+    </span>
   </div>
-  <div class="frame-shot">
-    <img
-      src={project.image}
-      alt={project.imageAlt[lang]}
-      width="1200"
-      height="675"
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      fetchpriority={eager ? "high" : undefined}
-    />
+  <div class:list={["frame-shot", { "has-full": full }]}>
+    {
+      cover ? (
+        <Picture
+          src={cover}
+          formats={["avif", "webp"]}
+          widths={[480, 800, 1200, 1600]}
+          sizes={sizes}
+          alt={project.imageAlt[lang]}
+          loading={loading}
+          decoding="async"
+          fetchpriority={eager ? "high" : undefined}
+          class="frame-img"
+        />
+      ) : (
+        <img
+          class="frame-img frame-img--drawn"
+          src={project.image}
+          alt={project.imageAlt[lang]}
+          width="1200"
+          height="675"
+          loading={loading}
+          decoding="async"
+          fetchpriority={eager ? "high" : undefined}
+        />
+      )
+    }
+    {
+      full && (
+        <Picture
+          src={full}
+          formats={["avif", "webp"]}
+          widths={[600, 900]}
+          sizes={sizes}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="frame-full"
+        />
+      )
+    }
     {
       stack && project.stackIcons.length > 0 && (
         <ul class="frame-stack" aria-hidden="true">
@@ -41,4 +90,11 @@ const frameUrl = project.frameUrl ?? `nkforlan.tech/projects/${project.slug}`;
       )
     }
   </div>
+  {
+    mobile && (
+      <div class="frame-phone" aria-hidden="true">
+        <Picture src={mobile} formats={["avif", "webp"]} widths={[180, 360]} sizes="150px" alt="" loading={loading} decoding="async" />
+      </div>
+    )
+  }
 </div>

@@ -117,6 +117,61 @@ onPage<HTMLElement>("[data-case]", (root) => {
     });
   }
 
+  /* ---------- Screenshot gallery: lightbox (Esc closes, arrows move, focus stays inside) ---------- */
+  const lightbox = root.querySelector<HTMLDialogElement>("[data-lightbox]");
+  if (lightbox) {
+    const items = Array.from(lightbox.querySelectorAll<HTMLElement>("[data-lb-item]"));
+    const openers = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-shot]"));
+    let current = 0;
+    let opener: HTMLElement | null = null;
+    const show = (index: number) => {
+      current = (index + items.length) % items.length;
+      items.forEach((item, i) => (item.hidden = i !== current));
+    };
+    const open = (index: number, from: HTMLElement) => {
+      opener = from;
+      show(index);
+      lightbox.showModal();
+      document.documentElement.classList.add("sheet-open");
+      lightbox.querySelector<HTMLElement>("[data-lb-close]")?.focus();
+    };
+    const close = () => {
+      if (lightbox.open) lightbox.close();
+    };
+    openers.forEach((button) => button.addEventListener("click", () => open(Number(button.dataset.shot), button)));
+    lightbox.querySelector("[data-lb-prev]")?.addEventListener("click", () => show(current - 1));
+    lightbox.querySelector("[data-lb-next]")?.addEventListener("click", () => show(current + 1));
+    lightbox.querySelector("[data-lb-close]")?.addEventListener("click", close);
+    // A click on the dark area around the picture closes it.
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) close();
+    });
+    lightbox.addEventListener("close", () => {
+      document.documentElement.classList.remove("sheet-open");
+      opener?.focus({ preventScroll: true });
+    });
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") show(current + 1);
+      else if (event.key === "ArrowLeft") show(current - 1);
+      else if (event.key === "Tab") {
+        const focusable = Array.from(lightbox.querySelectorAll<HTMLElement>("button"));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    cleanups.push(() => {
+      close();
+      document.documentElement.classList.remove("sheet-open");
+    });
+  }
+
   return () => {
     disposed = true;
     cleanups.forEach((fn) => fn());

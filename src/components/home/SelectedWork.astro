@@ -1,14 +1,15 @@
 ---
 import ProjectTile from "../projects/ProjectTile.astro";
-import { content, projects, type Locale } from "../../data/content";
+import { content, liveProjects, type Locale } from "../../data/content";
 import "../../styles/projects.css";
 
 type Props = { lang: Locale };
 
 const { lang } = Astro.props;
 const t = content[lang];
-const main = projects.filter((project) => project.tier === "main");
-const variants = ["feature", "card", "card", "wide"] as const;
+// Only finished work on the home page. Stocky first, as the big card.
+const variants = ["feature", "card", "card", "card", "card"] as const;
+const sizes = ["(min-width: 1024px) 62vw, 92vw", "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw"];
 ---
 
 <section id="work" class="wrap defer-render" style="padding-block: clamp(72px, 10vw, 140px) 0;">
@@ -16,7 +17,10 @@ const variants = ["feature", "card", "card", "wide"] as const;
     <h2 class="sec-title">{t.projects.title}</h2>
     <a class="sec-link" href={`/${lang}/projects/`}>{t.projects.all} →</a>
   </div>
-  <div class="bento">
-    {main.map((project, index) => <ProjectTile project={project} lang={lang} variant={variants[index] ?? "card"} />)}
+  <div class="bento bento--live">
+    {liveProjects.map((project, index) => <ProjectTile project={project} lang={lang} variant={variants[index] ?? "card"} sizes={sizes[index === 0 ? 0 : 1]} />)}
   </div>
+  <p class="see-all">
+    <a class="btn btn--ghost" href={`/${lang}/projects/`}>{t.projects.seeAll} <span aria-hidden="true">→</span></a>
+  </p>
 </section>

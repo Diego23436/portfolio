@@ -33,7 +33,7 @@ export type Project = {
   year: string | null;
   categories: readonly Category[];
   role: Localized;
-  /** Short role for the meta row, for example "Lead developer". */
+  /** Short real role, one format everywhere: "Solo · full-stack", "Lead · team of 4", "Backend · team project". */
   roleShort: Localized;
   /** null = unknown, the team line is hidden. */
   team: Localized | null;
@@ -41,8 +41,8 @@ export type Project = {
   confidential: boolean;
   /** Own label next to a hidden repo. null = the default "Client project, code private" from content.ts. */
   privateLabel?: Localized | null;
-  /** null = unknown (TODO), the status badge is hidden. */
-  status: Localized | null;
+  /** "live": finished and online, shown first with real screenshots. "building": still in progress. */
+  status: "live" | "building";
   problem: Localized | null;
   solution: Localized | null;
   /** Only true facts. null = hidden. */
@@ -69,7 +69,7 @@ export type Project = {
 
 const same = (value: string): Localized => ({ en: value, fr: value });
 
-export const projects: readonly Project[] = [
+const allProjects: readonly Project[] = [
   // ---------------------------------------------------------------- MAIN
   {
     slug: "stocky",
@@ -83,7 +83,7 @@ export const projects: readonly Project[] = [
     tag: same("SaaS · 2026"),
     year: "2026",
     categories: ["saas", "team", "devops"],
-    roleShort: { en: "Lead developer", fr: "Développeur principal" },
+    roleShort: { en: "Lead · team of 3", fr: "Lead · équipe de 3" },
     role: {
       en: "Internship project at Fast and Sure Travel. Lead developer in a team of 3: architecture, data model, auth, audit log, subscriptions, server and domain.",
       fr: "Projet de stage chez Fast and Sure Travel. Développeur principal dans une équipe de 3 : architecture, modèle de données, authentification, journal d'audit, abonnements, serveur et domaine.",
@@ -92,7 +92,7 @@ export const projects: readonly Project[] = [
     confidential: true,
     privateLabel: { en: "Internship & personal project · code private", fr: "Projet de stage et personnel · code privé" },
     // TODO: ask Forlan for the status (In production / Beta / In development).
-    status: null,
+    status: "live",
     problem: {
       en: "Phone, laptop and accessory shops in Cameroon track stock, sales, trade-ins and repairs on paper or in Excel. They lose items and money.",
       fr: "Les boutiques de téléphones, d'ordinateurs et d'accessoires au Cameroun suivent stock, ventes, reprises et réparations sur papier ou Excel. Elles perdent des articles et de l'argent.",
@@ -171,14 +171,14 @@ export const projects: readonly Project[] = [
     tag: { en: "Client · Solo", fr: "Client · Seul" },
     year: "2026",
     categories: ["client", "saas"],
-    roleShort: { en: "Solo developer", fr: "Développeur unique" },
+    roleShort: { en: "Solo · full-stack", fr: "Solo · full-stack" },
     role: {
       en: "Solo developer, for a client.",
       fr: "Développeur unique, pour un client.",
     },
     team: { en: "Solo", fr: "Seul" },
     confidential: false,
-    status: { en: "Live", fr: "En ligne" },
+    status: "live",
     problem: {
       en: "People who need official documents (legalisation, certified translation, diploma equivalence) run between offices and get no clear tracking.",
       fr: "Ceux qui ont besoin de documents officiels (légalisation, traduction certifiée, équivalence de diplôme) courent entre les bureaux sans suivi clair.",
@@ -251,7 +251,8 @@ export const projects: readonly Project[] = [
     // TODO: exact start and end dates.
     year: "2026",
     categories: ["team", "saas"],
-    roleShort: { en: "Backend developer", fr: "Développeur backend" },
+    // TODO: team size, to write "Backend · team of N".
+    roleShort: { en: "Backend · team project", fr: "Backend · projet d'équipe" },
     role: {
       en: "Backend developer in a team, on the NestJS API (ek-api). Team project: I did not build the whole platform.",
       fr: "Développeur backend dans une équipe, sur l'API NestJS (ek-api). Projet d'équipe : je n'ai pas construit toute la plateforme.",
@@ -259,7 +260,7 @@ export const projects: readonly Project[] = [
     team: { en: "Team project", fr: "Projet d'équipe" },
     confidential: true,
     privateLabel: { en: "Team project · code private", fr: "Projet d'équipe · code privé" },
-    status: { en: "In progress", fr: "En cours" },
+    status: "building",
     problem: {
       en: "Laundry businesses with several branches cannot follow orders, staff and prices across branches.",
       fr: "Les pressings avec plusieurs agences ne peuvent pas suivre commandes, personnel et prix d'une agence à l'autre.",
@@ -269,8 +270,8 @@ export const projects: readonly Project[] = [
       fr: "Une application mobile, une administration web et une API avec 4 rôles : client, personnel d'agence, responsable d'agence et administrateur.",
     },
     result: {
-      en: "My tickets shipped with tests: customer profile with addresses, catalogue service combinations, sales counting. Quality gates stayed green.",
-      fr: "Mes tickets livrés avec leurs tests : profil client avec adresses, combinaisons de services du catalogue, comptage des ventes. Quality gates au vert.",
+      en: "My tickets were delivered with tests: customer profile with addresses, catalogue service combinations, sales counting. Quality gates stayed green.",
+      fr: "Mes tickets réalisés avec leurs tests : profil client avec adresses, combinaisons de services du catalogue, comptage des ventes. Quality gates au vert.",
     },
     highlights: {
       en: [
@@ -336,14 +337,14 @@ export const projects: readonly Project[] = [
     tag: { en: "DevOps · Team of 4", fr: "DevOps · Équipe de 4" },
     year: "2026",
     categories: ["devops", "team"],
-    roleShort: { en: "Project lead", fr: "Chef de projet" },
+    roleShort: { en: "Lead · team of 4", fr: "Lead · équipe de 4" },
     role: {
       en: "Project formulator and admin of a 4-member DevOps group. I defined the problem, split the work into tickets, ran code reviews and unblocked teammates.",
       fr: "Formulateur du projet et administrateur d'un groupe DevOps de 4 membres. J'ai défini le problème, découpé le travail en tickets, mené les revues de code et débloqué mes coéquipiers.",
     },
     team: { en: "Team of 4", fr: "Équipe de 4" },
     confidential: false,
-    status: { en: "In progress", fr: "En cours" },
+    status: "building",
     problem: {
       en: "Queues in clinics, banks and town halls are long and unfair.",
       fr: "Les files d'attente dans les cliniques, les banques et les mairies sont longues et injustes.",
@@ -354,26 +355,26 @@ export const projects: readonly Project[] = [
     },
     result: {
       en: "A lighter setup than full Kubernetes, chosen so the team of 4 could deliver.",
-      fr: "Une configuration plus légère que Kubernetes complet, choisie pour que l'équipe de 4 puisse livrer.",
+      fr: "Une configuration plus légère que Kubernetes complet, choisie pour que l'équipe de 4 puisse aller au bout.",
     },
     highlights: {
       en: [
         "Microservices: small services, one job each",
         "DevOps focus: containers, a pipeline, deployment",
         "Work split into tickets, checked in code review",
-        "Lighter than Kubernetes on purpose, so we could ship",
+        "Lighter than Kubernetes on purpose, so we could deliver",
       ],
       fr: [
         "Microservices : de petits services, une mission chacun",
         "Accent DevOps : conteneurs, pipeline, déploiement",
         "Travail découpé en tickets, vérifié en revue de code",
-        "Plus léger que Kubernetes, pour pouvoir livrer",
+        "Plus léger que Kubernetes, pour aller au bout",
       ],
     },
     // Draft text, based on the facts above. Forlan to review.
     learning: {
-      en: "Leading is mostly scope. A setup the team can finish beats a heavy one nobody ships.",
-      fr: "Diriger, c'est surtout tenir le périmètre. Une configuration que l'équipe peut finir vaut mieux qu'une lourde que personne ne livre.",
+      en: "Leading is mostly scope. A setup the team can finish beats a heavy one nobody finishes.",
+      fr: "Diriger, c'est surtout tenir le périmètre. Une configuration que l'équipe peut finir vaut mieux qu'une lourde que personne ne termine.",
     },
     metrics: [{ value: "4", label: { en: "team members", fr: "membres d'équipe" } }],
     // TODO: ask Forlan for the real stack. Labels are generic until then.
@@ -421,7 +422,8 @@ export const projects: readonly Project[] = [
     tag: { en: "Client · Back office", fr: "Client · Back-office" },
     year: null,
     categories: ["client"],
-    roleShort: { en: "Full-stack developer", fr: "Développeur full-stack" },
+    // TODO: team size (solo or team of N) to complete the role.
+    roleShort: { en: "Full-stack", fr: "Full-stack" },
     role: {
       en: "Full-stack developer, for a client.",
       fr: "Développeur full-stack, pour un client.",
@@ -429,7 +431,7 @@ export const projects: readonly Project[] = [
     // TODO: confirm the team size.
     team: null,
     confidential: true,
-    status: null,
+    status: "building",
     problem: null,
     solution: null,
     result: null,
@@ -461,10 +463,11 @@ export const projects: readonly Project[] = [
       fr: "Entraînement aux examens GCE et épreuves chronométrées, avec rôles élève, enseignant et admin.",
     },
     kind: { en: "GCE exam-practice quiz platform", fr: "Plateforme de quiz d'entraînement au GCE" },
-    tag: { en: "Education · Live", fr: "Éducation · En ligne" },
+    tag: { en: "Education", fr: "Éducation" },
     year: null,
     categories: ["client"],
-    roleShort: { en: "Full-stack developer", fr: "Développeur full-stack" },
+    // TODO: team size (solo or team of N) to complete the role.
+    roleShort: { en: "Full-stack", fr: "Full-stack" },
     role: {
       en: "Full-stack developer. I also wrote its Roles & Capabilities Guide.",
       fr: "Développeur full-stack. J'ai aussi rédigé son Guide des rôles et capacités.",
@@ -472,7 +475,7 @@ export const projects: readonly Project[] = [
     // TODO: confirm the team size.
     team: null,
     confidential: false,
-    status: { en: "Live", fr: "En ligne" },
+    status: "live",
     problem: {
       en: "GCE students lack a simple place to practise under real exam timing.",
       fr: "Les élèves du GCE manquent d'un endroit simple pour s'entraîner dans les conditions réelles de temps d'examen.",
@@ -511,17 +514,17 @@ export const projects: readonly Project[] = [
       fr: "Site de clinique bilingue FR/EN. J'ai dirigé le front-end avec 3 développeurs.",
     },
     kind: { en: "Clinic showcase website", fr: "Site vitrine de clinique" },
-    tag: { en: "Website · Live", fr: "Site web · En ligne" },
+    tag: { en: "Website", fr: "Site web" },
     year: null,
     categories: ["client", "team"],
-    roleShort: { en: "Front-end lead", fr: "Responsable front-end" },
+    roleShort: { en: "Front-end lead · team of 3", fr: "Lead front-end · équipe de 3" },
     role: {
       en: "Front-end lead, team of 3. Each developer owned separate pages to avoid Git conflicts. I wrote the specification in English and French.",
       fr: "Responsable front-end, équipe de 3. Chaque développeur avait ses pages pour éviter les conflits Git. J'ai rédigé le cahier des charges en anglais et en français.",
     },
     team: { en: "Team of 3 developers", fr: "Équipe de 3 développeurs" },
     confidential: false,
-    status: { en: "Live", fr: "En ligne" },
+    status: "live",
     problem: null,
     solution: null,
     result: null,
@@ -554,4 +557,72 @@ export const projects: readonly Project[] = [
     repoUrl: null,
     demoUrl: "https://cliniquelabienveillance.com",
   },
+  {
+    slug: "auto-engineering-services",
+    tier: "more",
+    title: "Auto Engineering Services",
+    hook: {
+      en: "Website for a car garage in Douala, moved from WordPress to free static hosting.",
+      fr: "Site d'un garage automobile à Douala, passé de WordPress à un hébergement statique gratuit.",
+    },
+    kind: { en: "Car garage website", fr: "Site de garage automobile" },
+    tag: { en: "Website", fr: "Site web" },
+    year: "2026",
+    categories: ["client"],
+    roleShort: { en: "Solo · web developer", fr: "Solo · développeur web" },
+    role: {
+      en: "Solo developer, for a client. I first built the site with WordPress, then rebuilt it as a static site so the client stops paying for hosting.",
+      fr: "Développeur unique, pour un client. J'ai d'abord construit le site avec WordPress, puis je l'ai refait en site statique pour que le client ne paie plus d'hébergement.",
+    },
+    team: { en: "Solo", fr: "Solo" },
+    confidential: false,
+    status: "live",
+    problem: {
+      en: "The garage paid for WordPress hosting to keep a simple showcase website online.",
+      fr: "Le garage payait un hébergement WordPress pour garder en ligne un simple site vitrine.",
+    },
+    solution: {
+      en: "I rebuilt it as a static site, hosted for free on Cloudflare Pages.",
+      fr: "Je l'ai refait en site statique, hébergé gratuitement sur Cloudflare Pages.",
+    },
+    // TODO: a real result (visits, requests, savings) if the client shares one.
+    result: null,
+    highlights: {
+      en: ["First version built with WordPress", "Rebuilt as a static site", "Hosted for free on Cloudflare Pages"],
+      fr: ["Première version construite avec WordPress", "Refait en site statique", "Hébergé gratuitement sur Cloudflare Pages"],
+    },
+    learning: null,
+    metrics: [],
+    architecture: null,
+    // TODO: the tools used for the static version (plain HTML/CSS, a framework...).
+    stack: ["WordPress", "Cloudflare Pages"],
+    stackIcons: ["simple-icons:wordpress", "simple-icons:cloudflarepages"],
+    frameUrl: "autoengineeringservices.com",
+    image: "/images/projects/auto-engineering-services.webp",
+    imageAlt: {
+      en: "Auto Engineering Services home page: a mechanic working on a car",
+      fr: "Page d'accueil d'Auto Engineering Services : un mécanicien travaille sur une voiture",
+    },
+    repoUrl: null,
+    demoUrl: "https://autoengineeringservices.com",
+  },
 ];
+
+/** Display order: finished (live) projects first, then the ones still being built. */
+const order = [
+  "stocky",
+  "oasis-doc",
+  "pdv-leadex-quiz",
+  "clinique-la-bienveillance",
+  "auto-engineering-services",
+  "easy-klin",
+  "smartqueue",
+  "oasis-management",
+];
+export const projects: readonly Project[] = order.map((slug) => {
+  const project = allProjects.find((item) => item.slug === slug);
+  if (!project) throw new Error(`Unknown project in order: ${slug}`);
+  return project;
+});
+export const liveProjects = projects.filter((project) => project.status === "live");
+export const buildingProjects = projects.filter((project) => project.status === "building");

@@ -67,7 +67,8 @@ export default defineConfig({
     tailwind(),
     icon(),
     sitemap({
-      filter: (page) => !/\/(404|og-card|cv)(\/|$)/.test(page),
+      // Not in the sitemap: 404, the OG card, the CV pages and the "still building" pages (noindex).
+      filter: (page) => !/\/(404|og-card|cv|building)(\/|$)/.test(page),
       i18n: { defaultLocale: "en", locales: { en: "en", fr: "fr" } },
     }),
     securityHeaders(),

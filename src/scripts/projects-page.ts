@@ -8,12 +8,12 @@ import { loadGsap, prefersReducedMotion } from "./motion";
  */
 onPage<HTMLElement>("[data-projects-page]", (root) => {
   const filters = root.querySelector<HTMLElement>("[data-filters]");
-  const grid = root.querySelector<HTMLElement>("[data-grid]");
+  const groups = Array.from(root.querySelectorAll<HTMLElement>("[data-group]"));
   const empty = root.querySelector<HTMLElement>("[data-empty]");
-  if (!filters || !grid) return;
+  if (!filters) return;
 
   filters.classList.add("is-on");
-  const tiles = Array.from(grid.querySelectorAll<HTMLElement>("[data-tile]"));
+  const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));
   const chips = Array.from(filters.querySelectorAll<HTMLButtonElement>("[data-filter]"));
   const valid = chips.map((chip) => chip.dataset.filter!);
   let flipLib: Awaited<ReturnType<typeof loadGsap>> | null = null;
@@ -36,6 +36,13 @@ onPage<HTMLElement>("[data-projects-page]", (root) => {
       tile.hidden = !matches(tile, key);
     });
     if (empty) empty.hidden = tiles.some((tile) => !tile.hidden);
+    // Each section (Live, In progress) hides when the filter leaves it empty, and shows how many cards it holds.
+    groups.forEach((group) => {
+      const visible = Array.from(group.querySelectorAll<HTMLElement>("[data-tile]")).filter((tile) => !tile.hidden).length;
+      group.hidden = visible === 0;
+      const counter = group.querySelector<HTMLElement>("[data-group-count]");
+      if (counter) counter.textContent = String(visible);
+    });
     if (state && flipLib?.Flip && flipLib.gsap && !prefersReducedMotion()) {
       const { gsap, Flip } = flipLib;
       Flip.from(state, {

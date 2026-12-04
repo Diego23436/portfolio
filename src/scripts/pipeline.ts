@@ -2,7 +2,7 @@ import { onPage } from "./lifecycle";
 import { loadGsap, prefersReducedMotion } from "./motion";
 
 /**
- * "How I ship": a pipeline that lights up stage by stage, then a terminal that types a deploy log.
+ * "From idea to launch": a pipeline that lights up stage by stage, then a terminal that types a deploy log.
  *  - desktop (1024px and up): the section is pinned and the scroll drives the light along the line
  *  - phone and tablet: a vertical timeline, each stage lights up as it reaches the middle of the screen (no pinning)
  *  - reduced motion: everything is lit and the log is shown in full

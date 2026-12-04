@@ -12,9 +12,11 @@ type Props = {
   lang: Locale;
   title?: string;
   description?: string;
+  /** true: ask search engines not to index this page (the "still building" pages). */
+  noindex?: boolean;
 };
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, noindex = false } = Astro.props;
 const t = content[lang];
 const pageTitle = title ? `${title} | ${profile.displayName}` : t.meta.title;
 const pageDescription = description ?? t.meta.description;
@@ -53,6 +55,7 @@ const website = { "@context": "https://schema.org", "@type": "WebSite", name: pr
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href={bricolageFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={interFont} crossorigin />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {
       rest && (

@@ -1,17 +1,21 @@
 ---
-import type { Locale, Project } from "../../data/content";
+import { content, type Locale, type Project } from "../../data/content";
 import ProjectFrame from "./ProjectFrame.astro";
 import "../../styles/projects.css";
 
 type Props = {
   project: Project;
   lang: Locale;
-  variant?: "feature" | "wide" | "card";
+  variant?: "feature" | "wide" | "card" | "small";
   eager?: boolean;
+  sizes?: string;
 };
 
-const { project, lang, variant = "card", eager = false } = Astro.props;
+const { project, lang, variant = "card", eager = false, sizes } = Astro.props;
+const t = content[lang];
 const href = `/${lang}/projects/${project.slug}/`;
+const live = project.status === "live" && project.demoUrl;
+const big = variant === "feature" || variant === "wide";
 ---
 
 <article
@@ -19,17 +23,39 @@ const href = `/${lang}/projects/${project.slug}/`;
   data-tile
   data-slug={project.slug}
   data-tier={project.tier}
+  data-status={project.status}
   data-categories={project.categories.join(" ")}
 >
   <div class="tile-media">
-    <ProjectFrame project={project} lang={lang} eager={eager} stack />
+    <ProjectFrame project={project} lang={lang} eager={eager} stack phone={big} scroll={variant !== "small"} sizes={sizes} />
   </div>
   <div class="tile-body">
-    <p class="tile-tag mono">{project.tag[lang]}</p>
+    <p class="tile-tag mono">
+      {
+        live ? (
+          <span class="tile-live">
+            <i aria-hidden="true"></i>
+            {t.projects.live}
+          </span>
+        ) : (
+          <span class="tile-building">{t.projects.building}</span>
+        )
+      }
+      <span>{project.tag[lang]}</span>
+    </p>
     <h3 class="tile-title" transition:name={`project-title-${project.slug}`}>
       <a href={href}>{project.title}</a>
     </h3>
     <p class="tile-hook">{project.hook[lang]}</p>
+    <a
+      class="tile-go mono"
+      href={live ? project.demoUrl : `/${lang}/building/${project.slug}/`}
+      target={live ? "_blank" : undefined}
+      rel={live ? "noopener" : undefined}
+      aria-label={`${t.actions.viewLive}: ${project.title}`}
+    >
+      {t.actions.viewLive} <span aria-hidden="true">↗</span>
+    </a>
   </div>
   <span class="tile-arrow" aria-hidden="true">↗</span>
 </article>

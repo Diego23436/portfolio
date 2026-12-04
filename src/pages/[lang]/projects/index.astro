@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ProjectTile from "../../../components/projects/ProjectTile.astro";
-import { content, locales, projects, type Category, type Locale } from "../../../data/content";
+import { buildingProjects, content, liveProjects, locales, projects, type Category, type Locale, type Project } from "../../../data/content";
 import "../../../styles/projects.css";
 
 export function getStaticPaths() {
@@ -11,8 +11,12 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Locale;
 const t = content[lang];
 const filterKeys = ["all", "saas", "client", "team", "devops"] as const;
-const count = (key: (typeof filterKeys)[number]) =>
-  key === "all" ? projects.length : projects.filter((project) => project.categories.includes(key as Category)).length;
+// Same rule as the filter script: a card shows when the filter is "all" or one of its categories.
+const shows = (project: Project, key: (typeof filterKeys)[number]) => key === "all" || project.categories.includes(key as Category);
+const count = (key: (typeof filterKeys)[number]) => projects.filter((project) => shows(project, key)).length;
+// Filters with no card at all are not offered.
+const keys = filterKeys.filter((key) => count(key) > 0);
+const liveSizes = (index: number) => (index === 0 ? "(min-width: 1024px) 1180px, 92vw" : "(min-width: 768px) 46vw, 92vw");
 ---
 
 <BaseLayout lang={lang} title={t.projects.allTitle} description={t.meta.description}>
@@ -24,16 +28,32 @@ const count = (key: (typeof filterKeys)[number]) =>
 
     <div class="filters" role="group" aria-label={t.projects.filterLabel} data-filters>
       {
-        filterKeys.map((key) => (
+        keys.map((key) => (
           <button type="button" class="chip" data-filter={key} aria-pressed={key === "all" ? "true" : "false"}>
-            {t.projects.filters[key]} <small>{count(key)}</small>
+            {t.projects.filters[key]} <small data-count>{count(key)}</small>
           </button>
         ))
       }
     </div>
 
-    <div class="project-grid" data-grid>
-      {projects.map((project, index) => <ProjectTile project={project} lang={lang} variant="card" eager={index < 2} />)}
+    <div class="project-section" data-group="live">
+      <h2 class="project-section-title mono">
+        <span class="tile-live"><i aria-hidden="true"></i>{t.projects.liveTitle}</span>
+        <small data-group-count>{liveProjects.length}</small>
+      </h2>
+      <div class="project-grid project-grid--live" data-grid>
+        {liveProjects.map((project, index) => <ProjectTile project={project} lang={lang} variant={index === 0 ? "wide" : "card"} eager={index < 1} sizes={liveSizes(index)} />)}
+      </div>
+    </div>
+
+    <div class="project-section" data-group="building">
+      <h2 class="project-section-title mono">
+        <span class="tile-building">{t.projects.buildingTitle}</span>
+        <small data-group-count>{buildingProjects.length}</small>
+      </h2>
+      <div class="project-grid project-grid--building" data-grid>
+        {buildingProjects.map((project) => <ProjectTile project={project} lang={lang} variant="small" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw" />)}
+      </div>
     </div>
     <p class="empty-note" data-empty hidden>{t.projects.emptyFilter}</p>
   </section>

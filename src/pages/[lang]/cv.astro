@@ -133,7 +133,7 @@ const photo = "/images/profile/about.webp";
               <article class="cv-row">
                 <div class="cv-row-top">
                   <b>{project.title}</b>
-                  <span class="cv-when">{project.roleShort[lang]}{project.team && !["Solo", "Seul"].includes(project.team.en) ? ` · ${project.team[lang]}` : ""}</span>
+                  <span class="cv-when">{project.roleShort[lang]}</span>
                 </div>
                 <p>{project.hook[lang]}</p>
                 {(project.stack.length > 0 || project.demoUrl) && (

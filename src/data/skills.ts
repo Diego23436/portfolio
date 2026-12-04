@@ -3,7 +3,7 @@
  *
  * Levels:
  *  - "expert":   daily use in production
- *  - "advanced": shipped real projects with it
+ *  - "advanced": delivered real projects with it
  *  - "working":  used in course or side projects
  */
 export type SkillLevel = "expert" | "advanced" | "working";

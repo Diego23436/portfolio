@@ -11,7 +11,8 @@
     "covers": "node scripts/make-covers.mjs",
     "copy-check": "node scripts/check-copy.mjs",
     "cv": "astro build && node scripts/make-cv.mjs",
-    "og": "astro build && node scripts/make-og.mjs"
+    "og": "astro build && node scripts/make-og.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
