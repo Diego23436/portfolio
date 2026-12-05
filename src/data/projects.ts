@@ -188,8 +188,8 @@ const allProjects: readonly Project[] = [
       fr: "Une marketplace bilingue FR/EN avec panier, paiement et transfert vers WhatsApp. Chaque commande a un UUID et une référence lisible.",
     },
     result: {
-      en: "Online at oasis-doc.pages.dev, on an 8-entity data model, with a GSAP motion-design promo video.",
-      fr: "En ligne sur oasis-doc.pages.dev, sur un modèle de 8 entités, avec une vidéo promo en motion design GSAP.",
+      en: "Online at oasisdocu.com, on an 8-entity data model, with a GSAP motion-design promo video.",
+      fr: "En ligne sur oasisdocu.com, sur un modèle de 8 entités, avec une vidéo promo en motion design GSAP.",
     },
     highlights: {
       en: [
@@ -229,14 +229,14 @@ const allProjects: readonly Project[] = [
     },
     stack: ["React", "Vite", "Tailwind CSS", "Supabase", "Cloudflare Pages"],
     stackIcons: ["simple-icons:react", "simple-icons:supabase", "simple-icons:cloudflarepages"],
-    frameUrl: "oasis-doc.pages.dev",
+    frameUrl: "oasisdocu.com",
     image: "/images/projects/oasis-doc.svg",
     imageAlt: {
       en: "Oasis-Doc cover: order cards, a cart and a certified document",
       fr: "Couverture d'Oasis-Doc : cartes de commande, panier et document certifié",
     },
     repoUrl: "https://github.com/Dk202020-web/Oasis-Doc",
-    demoUrl: "https://oasis-doc.pages.dev",
+    demoUrl: "https://oasisdocu.com",
   },
   {
     slug: "easy-klin",

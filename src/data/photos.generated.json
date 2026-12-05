@@ -1,13 +1,18 @@
 {
   "cutout": {
     "source": "cutout.png",
-    "sourceWidth": 433,
-    "sourceHeight": 577,
+    "sourceWidth": 1544,
+    "sourceHeight": 2058,
     "variants": [
       {
-        "file": "cutout-433.webp",
-        "width": 433,
-        "height": 577
+        "file": "cutout-600.webp",
+        "width": 600,
+        "height": 800
+      },
+      {
+        "file": "cutout-1200.webp",
+        "width": 1200,
+        "height": 1599
       }
     ]
   }

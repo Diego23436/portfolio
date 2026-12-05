@@ -19,7 +19,7 @@ const assets = path.join(root, "src", "assets", "projects");
 // Keep this list in step with status: "live" in src/data/projects.ts.
 const live = {
   stocky: "https://stocky.host",
-  "oasis-doc": "https://oasis-doc.pages.dev",
+  "oasis-doc": "https://oasisdocu.com",
   "pdv-leadex-quiz": "https://leadexquizapp.online",
   "clinique-la-bienveillance": "https://cliniquelabienveillance.com",
   "auto-engineering-services": "https://autoengineeringservices.com",

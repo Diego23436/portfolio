@@ -11,7 +11,7 @@ const out = [];
 const check = (name, ok, extra = "") => out.push(`${ok ? "PASS" : "FAIL"}  ${name} ${ok ? "" : extra}`);
 const LIVE = ["stocky", "oasis-doc", "pdv-leadex-quiz", "clinique-la-bienveillance", "auto-engineering-services"];
 const BUILDING = ["easy-klin", "smartqueue", "oasis-management"];
-const HOSTS = ["stocky.host", "oasis-doc.pages.dev", "leadexquizapp.online", "cliniquelabienveillance.com", "autoengineeringservices.com"];
+const HOSTS = ["stocky.host", "oasisdocu.com", "leadexquizapp.online", "cliniquelabienveillance.com", "autoengineeringservices.com"];
 
 const b = await chromium.launch();
 const sizes = {
