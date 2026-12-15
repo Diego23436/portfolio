@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import ProjectFrame from "../../../components/projects/ProjectFrame.astro";
 import { buildingProjects, content, locales, type Locale, type Project } from "../../../data/content";
 import "../../../styles/projects.css";
-import "../../../styles/pipeline.css";
 
 // One page per project that is still being built. Not indexed, not in the sitemap.
 export function getStaticPaths() {
@@ -13,8 +11,8 @@ export function getStaticPaths() {
 const { lang, project } = Astro.props as { lang: Locale; project: Project };
 const t = content[lang];
 const b = t.buildingPage;
-// "Already done" comes only from the project's real data: its highlights.
-const done = project.highlights[lang];
+// Everything listed here comes from the project's real data. No progress claims, no mock screenshots.
+const points = project.highlights[lang];
 ---
 
 <BaseLayout lang={lang} title={`${project.title} · ${b.title}`} description={project.hook[lang]} noindex>
@@ -23,36 +21,25 @@ const done = project.highlights[lang];
     <p class="building-badge mono"><span class="tile-building">{t.projects.building}</span></p>
     <h1 class="building-title">{project.title}</h1>
     <p class="building-line">{b.line}</p>
+    <p class="building-hook">{project.hook[lang]}</p>
 
     <div class="building-grid">
-      <figure class="term building-term" aria-label={`${b.status}: ${project.title}`}>
-        <div class="term-bar" aria-hidden="true">
-          <i></i><i></i><i></i>
-          <span class="term-title">forlan@workshop: ~/{project.slug}</span>
-        </div>
-        <div class="term-body">
-          <span class="tl"><span class="p">$</span> deploy {project.slug}</span>
-          <span class="tl"><span class="dim">→</span> {b.status}</span>
-          <span class="tl"><span class="dim">→</span> {b.notYet}</span>
-          <span class="tl"><span class="dim">…</span><span class="cur" aria-hidden="true"></span></span>
-        </div>
-      </figure>
-
-      <div class="building-side">
-        <h2 class="mono building-done">{b.done}</h2>
+      <div>
+        <h2 class="mono building-head">{b.part}</h2>
+        <p class="building-role">{project.role[lang]}</p>
+      </div>
+      <div>
+        <h2 class="mono building-head">{b.about}</h2>
         <ul class="building-list">
-          {done.map((item) => <li>{item}</li>)}
+          {points.map((item) => <li>{item}</li>)}
         </ul>
-        <div class="building-links">
-          <a class="btn" href={`/${lang}/projects/${project.slug}/`}>{b.caseStudy} →</a>
-          <a class="btn btn--ghost" href={`/${lang}/projects/`}>{b.seeLive}</a>
-          <a class="btn btn--ghost" href={`/${lang}/contact/`}>{b.contact}</a>
-        </div>
       </div>
     </div>
 
-    <div class="building-frame">
-      <ProjectFrame project={project} lang={lang} sizes="(min-width: 1024px) 900px, 92vw" />
+    <div class="building-links">
+      <a class="btn" href={`/${lang}/projects/${project.slug}/`}>{b.caseStudy} →</a>
+      <a class="btn btn--ghost" href={`/${lang}/projects/`}>{b.seeLive}</a>
+      <a class="btn btn--ghost" href={`/${lang}/contact/`}>{b.contact}</a>
     </div>
   </section>
   <div style="height: clamp(72px, 10vw, 140px);"></div>

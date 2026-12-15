@@ -52,9 +52,9 @@ const big = variant === "feature" || variant === "wide";
       href={live ? project.demoUrl : `/${lang}/building/${project.slug}/`}
       target={live ? "_blank" : undefined}
       rel={live ? "noopener" : undefined}
-      aria-label={`${t.actions.viewLive}: ${project.title}`}
+      aria-label={`${live ? t.actions.viewLive : t.buildingPage.progress}: ${project.title}`}
     >
-      {t.actions.viewLive} <span aria-hidden="true">↗</span>
+      {live ? t.actions.viewLive : t.buildingPage.progress} <span aria-hidden="true">↗</span>
     </a>
   </div>
   <span class="tile-arrow" aria-hidden="true">↗</span>

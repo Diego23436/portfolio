@@ -15,15 +15,15 @@ const t = content[lang];
 const L =
   lang === "en"
     ? {
-        pitch: "Web apps, APIs and DevOps: I take products from idea to live deployment.",
+        pitch: "Full-stack and DevOps engineer in Douala. I build web applications and APIs, then put them online. I have led small teams and worked directly with clients, in English and French.",
         contact: "Contact", skills: "Stack", languages: "Languages", langs: [["English", "First language"], ["French", "Fluent"]],
-        education: "Education", experience: "Experience", work: "Selected work", available: "Available for work", live: "Live on the web",
+        education: "Education", experience: "Experience", available: "Available for work", profile: "Profile", online: "Work online", teaching: "Mathematics tutor", teachingLine: "I teach mathematics and explain difficult ideas in simple words.",
         groups: { frontend: "Front-end", backend: "Back-end", data: "Data", devops: "DevOps" },
       }
     : {
-        pitch: "Applications web, APIs et DevOps : je mène les produits de l'idée à la mise en ligne.",
+        pitch: "Ingénieur full-stack et DevOps à Douala. Je crée des applications web et des API, puis je les mets en ligne. J'ai dirigé de petites équipes et travaillé directement avec des clients, en français et en anglais.",
         contact: "Contact", skills: "Stack", languages: "Langues", langs: [["Anglais", "Langue maternelle"], ["Français", "Courant"]],
-        education: "Formation", experience: "Expérience", work: "Projets choisis", available: "Disponible", live: "En ligne",
+        education: "Formation", experience: "Expérience", available: "Disponible", profile: "Profil", online: "Réalisations en ligne", teaching: "Répétiteur de mathématiques", teachingLine: "J'enseigne les mathématiques et j'explique simplement les idées difficiles.",
         groups: { frontend: "Front-end", backend: "Back-end", data: "Données", devops: "DevOps" },
       };
 const skillName = (skill: { name: string; nameFr?: string }) => (lang === "fr" ? (skill.nameFr ?? skill.name) : skill.name);
@@ -35,9 +35,8 @@ const picks = (["frontend", "backend", "data", "devops"] as const).map((id) => {
 }).filter((g) => g.items.length > 0);
 const site = profile.siteUrl.replace("https://", "");
 const github = profile.github.replace("https://", "");
-const work = projects.filter((p) => p.tier === "main");
 const live = projects.filter((p) => p.demoUrl);
-const demoHost = (url: string | null) => (url ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : null);
+const demoHost = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const photo = "/images/profile/about.webp";
 ---
 
@@ -104,11 +103,12 @@ const photo = "/images/profile/about.webp";
           <h1>{profile.displayName}</h1>
           <p class="cv-full">{profile.name}</p>
           <p class="cv-role">{profile.title}</p>
-          <p class="cv-pitch">{L.pitch}</p>
-          <ul class="cv-stats">
-            {t.hero.counters.map((c) => <li><b>{c.value}</b><span>{c.label}</span></li>)}
-          </ul>
         </header>
+
+        <section>
+          <h2>{L.profile}</h2>
+          <p class="cv-pitch">{L.pitch}</p>
+        </section>
 
         <section>
           <h2>{L.experience}</h2>
@@ -120,38 +120,23 @@ const photo = "/images/profile/about.webp";
                   <span class="cv-when">{item.period}</span>
                 </div>
                 <p class="cv-place">{item.place}</p>
-                <p>{item.line}</p>
+                <ul class="cv-points">
+                  {item.cvPoints.map((point) => <li>{point}</li>)}
+                </ul>
               </article>
             ))
           }
+          <article class="cv-row">
+            <div class="cv-row-top">
+              <b>{L.teaching}</b>
+            </div>
+            <p>{L.teachingLine}</p>
+          </article>
         </section>
 
         <section>
-          <h2>{L.work}</h2>
-          {
-            work.map((project) => (
-              <article class="cv-row">
-                <div class="cv-row-top">
-                  <b>{project.title}</b>
-                  <span class="cv-when">{project.roleShort[lang]}</span>
-                </div>
-                <p>{project.hook[lang]}</p>
-                {(project.stack.length > 0 || project.demoUrl) && (
-                  <p class="cv-meta">
-                    {project.stack.slice(0, 5).join(" · ")}
-                    {project.stack.length > 0 && project.demoUrl ? " — " : ""}
-                    {project.demoUrl && <span class="cv-link">{demoHost(project.demoUrl)}</span>}
-                  </p>
-                )}
-              </article>
-            ))
-          }
-        </section>
-        <section>
-          <h2>{L.live}</h2>
-          <ul class="cv-live">
-            {live.map((project) => <li><b>{project.title}</b><span>{demoHost(project.demoUrl)}</span></li>)}
-          </ul>
+          <h2>{L.online}</h2>
+          <p class="cv-online">{live.map((project) => demoHost(project.demoUrl!)).join("  ·  ")}</p>
         </section>
       </div>
     </main>

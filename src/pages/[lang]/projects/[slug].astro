@@ -76,11 +76,11 @@ const sections = [
         {
           live ? (
             <a class="btn" href={goLive} target="_blank" rel="noopener">
-              {t.actions.viewLive} ↗
+              {live ? t.actions.viewLive : t.buildingPage.progress} ↗
             </a>
           ) : (
             <a class="btn" href={goLive}>
-              {t.actions.viewLive} →
+              {live ? t.actions.viewLive : t.buildingPage.progress} →
             </a>
           )
         }
