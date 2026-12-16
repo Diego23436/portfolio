@@ -143,20 +143,20 @@ export const content = {
       copy: "Copy email",
       copied: "Copied ✓",
       copyFailed: "Copy failed. Use the Contact page.",
-      // TODO: confirm "4 team projects" (Stocky, Easy Klin, SmartQueue, Clinique) before publishing.
+      // Team projects: Stocky, Easy Klin, SmartQueue.
       counters: [
         { value: allProjectList.length, label: "projects" },
-        { value: 4, label: "team projects" },
+        { value: 3, label: "team projects" },
         { value: 2, label: "languages" },
       ],
-      chips: { ci: "CI passed · main", deploy: "production · deploying", langs: "EN / FR" },
+      chips: { work: "Let's work together", chat: "Chat on WhatsApp", lang: "Lire en français" },
       marquee: ["FULL-STACK", "DEVOPS", "SAAS", "API DESIGN", "CI/CD"],
     },
     about: {
-      intro: "I design and build real products, for real businesses.",
+      intro: "I build websites and apps for businesses.",
       paragraphs: [
-        "Full-stack and DevOps engineer based in Douala, Cameroon. I design and build web applications, APIs and business websites, and I handle deployment, so a product goes from idea to a secure, live service.",
-        "Beyond engineering, I am an experienced mathematics tutor. Teaching sharpens how I explain technical ideas to clients and teammates, clearly and without jargon.",
+        "I am a full-stack and DevOps engineer in Douala, Cameroon. I build web apps and websites, and I put them online.",
+        "I also tutor mathematics, so I am used to explaining things simply.",
       ],
       meta: "Douala, Cameroon · Open to remote work · EN / FR",
       photoCaption: "Douala, 2026",
@@ -167,7 +167,6 @@ export const content = {
           "Building SaaS products with small teams.",
           "BTech year 3 at IUC: DevOps & Kubernetes, Network Management.",
           "Backend work on NestJS APIs.",
-          "Building this portfolio.",
         ],
       },
       pathTitle: "Path",
@@ -189,14 +188,14 @@ export const content = {
     proSkills: {
       title: "Professional Skills",
       items: [
-        { icon: "lucide:blocks", short: true, title: "Software architecture & system design", proof: "Clear structure, data-first design, systems that can grow." },
-        { icon: "lucide:file-text", short: false, title: "Requirements & specifications", proof: "Clear requirements turned into a plan the client approves." },
-        { icon: "lucide:layout-dashboard", short: false, title: "Agile, ticket-based delivery", proof: "Organised delivery in short cycles, with clear goals and progress." },
-        { icon: "lucide:git-pull-request", short: true, title: "Code review & Git discipline", proof: "Reliable, reviewed code that is safe to release." },
-        { icon: "lucide:flask-conical", short: false, title: "Test-first development", proof: "Features that are tested and dependable." },
-        { icon: "lucide:users", short: true, title: "Technical leadership", proof: "I lead small teams from scope to delivery." },
-        { icon: "lucide:languages", short: false, title: "Client communication (EN/FR)", proof: "I turn business needs into software, and explain it simply." },
-        { icon: "lucide:rocket", short: true, title: "Production mindset", proof: "Servers, domains and monitoring. A project is done when it is online." },
+        { icon: "lucide:blocks", short: true, title: "Software architecture & system design", proof: "I plan the structure and the data first." },
+        { icon: "lucide:file-text", short: false, title: "Requirements & specifications", proof: "I write down what we will build before starting." },
+        { icon: "lucide:layout-dashboard", short: false, title: "Agile, ticket-based delivery", proof: "I work in short steps you can follow." },
+        { icon: "lucide:git-pull-request", short: true, title: "Code review & Git discipline", proof: "Code is checked before release." },
+        { icon: "lucide:flask-conical", short: false, title: "Test-first development", proof: "I test what I build." },
+        { icon: "lucide:users", short: true, title: "Technical leadership", proof: "I have led small teams." },
+        { icon: "lucide:languages", short: false, title: "Client communication (EN/FR)", proof: "I explain things simply, in English or French." },
+        { icon: "lucide:rocket", short: true, title: "Production mindset", proof: "A project is done when it is online." },
       ],
     },
     projects: {
@@ -251,13 +250,13 @@ export const content = {
     pipeline: {
       title: "From idea to launch",
       stages: [
-        { key: "spec", title: "Spec", line: "I write the spec the client signs off.", proof: "cahier des charges · EN/FR" },
-        { key: "erd", title: "ERD", line: "I model the data before any code.", proof: "entities · relations · constraints" },
-        { key: "tickets", title: "Tickets", line: "Work is split into small tickets on a board.", proof: "boards · sprints · tickets" },
-        { key: "code", title: "Code", line: "Tests first. Small changes.", proof: "NestJS · Next.js · TypeScript" },
-        { key: "review", title: "Review", line: "Rebase, merge request, review. Nothing lands unread.", proof: "SonarQube gate · merge requests" },
-        { key: "ci", title: "CI", line: "The pipeline must be green before merge.", proof: "GitLab CI · pipelines" },
-        { key: "deploy", title: "Deploy", line: "Domain, SSL, server. Done means online.", proof: "domain · SSL · VPS" },
+        { key: "spec", title: "Plan", line: "We agree on what to build.", proof: "a short written plan" },
+        { key: "erd", title: "Data", line: "I plan the data first.", proof: "what to store" },
+        { key: "tickets", title: "Tasks", line: "I split the work into small tasks.", proof: "a task board" },
+        { key: "code", title: "Build", line: "I build it step by step.", proof: "NestJS · Next.js · TypeScript" },
+        { key: "review", title: "Check", line: "I check the code before adding it.", proof: "code review" },
+        { key: "ci", title: "Test", line: "Automatic tests run on changes.", proof: "GitLab CI" },
+        { key: "deploy", title: "Launch", line: "I put it online.", proof: "domain · server" },
       ],
       terminalLabel: "Deploy log",
     },
@@ -321,7 +320,7 @@ export const content = {
           cvPoints: [
             "Build websites and web apps directly for clients, in English and French.",
             "Built an online document-ordering platform on my own, from data model to launch.",
-            "Moved a car garage website from WordPress to free hosting, so the client stops paying for hosting.",
+            "Built websites for a clinic, and for a car garage in Douala.",
           ],
           title: "Freelance Full-Stack Developer",
           place: "Independent",
@@ -358,7 +357,7 @@ export const content = {
         {
           icon: "lucide:server",
           title: "DevOps & Deployment",
-          pitch: "From code on a laptop to a secure site online, with automatic delivery.",
+          pitch: "I put your app online and keep updates simple.",
           bullets: [
             "Docker containers",
             "CI/CD pipelines",
@@ -369,7 +368,7 @@ export const content = {
       ],
       cta: {
         title: "Have a project? Let's talk",
-        body: "Tell me what you need. I reply with next steps and a realistic plan.",
+        body: "Tell me what you need and I will reply with next steps.",
       },
     },
     contactPage: {
@@ -480,17 +479,17 @@ export const content = {
       copyFailed: "Copie impossible. Utilisez la page Contact.",
       counters: [
         { value: allProjectList.length, label: "projets" },
-        { value: 4, label: "projets d'équipe" },
+        { value: 3, label: "projets d'équipe" },
         { value: 2, label: "langues" },
       ],
-      chips: { ci: "CI réussie · main", deploy: "production · déploiement", langs: "EN / FR" },
+      chips: { work: "Travaillons ensemble", chat: "Discutons sur WhatsApp", lang: "Read in English" },
       marquee: ["FULL-STACK", "DEVOPS", "SAAS", "CONCEPTION D'API", "CI/CD"],
     },
     about: {
-      intro: "Je conçois et réalise de vrais produits, pour de vraies entreprises.",
+      intro: "Je crée des sites et des applications pour les entreprises.",
       paragraphs: [
-        "Ingénieur full-stack et DevOps à Douala. Je conçois et développe des applications web, des APIs et des sites d'entreprise, puis je les mets en ligne : de l'idée à un service sécurisé.",
-        "Je suis aussi répétiteur de mathématiques expérimenté. Enseigner affine ma façon d'expliquer les idées techniques, clairement et sans jargon.",
+        "Je suis ingénieur full-stack et DevOps à Douala. Je crée des applications et des sites web, puis je les mets en ligne.",
+        "Je donne aussi des cours de mathématiques : j'ai l'habitude d'expliquer simplement.",
       ],
       meta: "Douala, Cameroun · Ouvert au travail à distance · EN / FR",
       photoCaption: "Douala, 2026",
@@ -501,7 +500,6 @@ export const content = {
           "Création de produits SaaS avec de petites équipes.",
           "BTech 3e année à l'IUC : DevOps & Kubernetes, Administration réseau.",
           "Travail backend sur des APIs NestJS.",
-          "Construction de ce portfolio.",
         ],
       },
       pathTitle: "Parcours",
@@ -523,14 +521,14 @@ export const content = {
     proSkills: {
       title: "Compétences professionnelles",
       items: [
-        { icon: "lucide:blocks", short: true, title: "Architecture logicielle & conception de systèmes", proof: "Structure claire, conception centrée sur les données, systèmes qui peuvent grandir." },
-        { icon: "lucide:file-text", short: false, title: "Besoins & spécifications", proof: "Des besoins clairs transformés en un plan validé par le client." },
-        { icon: "lucide:layout-dashboard", short: false, title: "Méthode agile par tickets", proof: "Un travail organisé en cycles courts, avec des objectifs clairs." },
-        { icon: "lucide:git-pull-request", short: true, title: "Revue de code & rigueur Git", proof: "Un code fiable et relu, prêt à être mis en production." },
-        { icon: "lucide:flask-conical", short: false, title: "Développement test-first", proof: "Des fonctionnalités testées et fiables." },
-        { icon: "lucide:users", short: true, title: "Leadership technique", proof: "Je dirige de petites équipes, du cadrage à la livraison." },
-        { icon: "lucide:languages", short: false, title: "Communication client (EN/FR)", proof: "Je transforme un besoin métier en logiciel et je l'explique simplement." },
-        { icon: "lucide:rocket", short: true, title: "Esprit production", proof: "Serveurs, domaines, supervision. Un projet est fini quand il est en ligne." },
+        { icon: "lucide:blocks", short: true, title: "Architecture logicielle & conception de systèmes", proof: "Je prépare d'abord la structure et les données." },
+        { icon: "lucide:file-text", short: false, title: "Besoins & spécifications", proof: "J'écris ce qu'on va construire avant de commencer." },
+        { icon: "lucide:layout-dashboard", short: false, title: "Méthode agile par tickets", proof: "J'avance par petites étapes que vous pouvez suivre." },
+        { icon: "lucide:git-pull-request", short: true, title: "Revue de code & rigueur Git", proof: "Le code est relu avant la mise en ligne." },
+        { icon: "lucide:flask-conical", short: false, title: "Développement test-first", proof: "Je teste ce que je construis." },
+        { icon: "lucide:users", short: true, title: "Leadership technique", proof: "J'ai dirigé de petites équipes." },
+        { icon: "lucide:languages", short: false, title: "Communication client (EN/FR)", proof: "J'explique simplement, en français ou en anglais." },
+        { icon: "lucide:rocket", short: true, title: "Esprit production", proof: "Un projet est fini quand il est en ligne." },
       ],
     },
     projects: {
@@ -585,13 +583,13 @@ export const content = {
     pipeline: {
       title: "De l'idée au lancement",
       stages: [
-        { key: "spec", title: "Spec", line: "Je rédige le cahier des charges que le client valide.", proof: "cahier des charges · EN/FR" },
-        { key: "erd", title: "ERD", line: "Je modélise les données avant tout code.", proof: "entités · relations · contraintes" },
-        { key: "tickets", title: "Tickets", line: "Le travail est découpé en petits tickets sur un tableau.", proof: "tableaux · sprints · tickets" },
-        { key: "code", title: "Code", line: "Les tests d'abord. De petits changements.", proof: "NestJS · Next.js · TypeScript" },
-        { key: "review", title: "Revue", line: "Rebase, merge request, revue. Rien n'est fusionné sans relecture.", proof: "gate SonarQube · merge requests" },
-        { key: "ci", title: "CI", line: "Le pipeline doit être au vert avant la fusion.", proof: "GitLab CI · pipelines" },
-        { key: "deploy", title: "Déploiement", line: "Domaine, SSL, serveur. Terminé = en ligne.", proof: "domaine · SSL · VPS" },
+        { key: "spec", title: "Plan", line: "On se met d'accord sur quoi construire.", proof: "un court plan écrit" },
+        { key: "erd", title: "Données", line: "Je prépare d'abord les données.", proof: "quoi enregistrer" },
+        { key: "tickets", title: "Tâches", line: "Je découpe le travail en petites tâches.", proof: "un tableau de tâches" },
+        { key: "code", title: "Code", line: "Je construis étape par étape.", proof: "NestJS · Next.js · TypeScript" },
+        { key: "review", title: "Relecture", line: "Je relis le code avant de l'ajouter.", proof: "revue de code" },
+        { key: "ci", title: "Tests", line: "Des tests automatiques vérifient les changements.", proof: "GitLab CI" },
+        { key: "deploy", title: "Mise en ligne", line: "Je le mets en ligne.", proof: "domaine · serveur" },
       ],
       terminalLabel: "Journal de déploiement",
     },
@@ -655,7 +653,7 @@ export const content = {
           cvPoints: [
             "Je crée des sites et des applications web directement pour des clients, en français et en anglais.",
             "J'ai développé seul une plateforme de commande de documents, du modèle de données à la mise en ligne.",
-            "J'ai déplacé le site d'un garage de WordPress vers un hébergement gratuit : le client ne paie plus d'hébergement.",
+            "J'ai créé les sites d'une clinique, et d'un garage automobile à Douala.",
           ],
           title: "Développeur full-stack freelance",
           place: "Indépendant",
@@ -692,7 +690,7 @@ export const content = {
         {
           icon: "lucide:server",
           title: "DevOps & déploiement",
-          pitch: "Du code sur un ordinateur à un site sécurisé en ligne, avec mise en ligne automatique.",
+          pitch: "Je mets votre application en ligne, avec des mises à jour simples.",
           bullets: [
             "Conteneurs Docker",
             "Pipelines CI/CD",
@@ -703,7 +701,7 @@ export const content = {
       ],
       cta: {
         title: "Un projet ? Parlons-en",
-        body: "Dites-moi votre besoin. Je réponds avec les prochaines étapes et un plan réaliste.",
+        body: "Dites-moi votre besoin, je vous réponds avec la suite.",
       },
     },
     contactPage: {

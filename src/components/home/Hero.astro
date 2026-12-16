@@ -1,5 +1,5 @@
 ---
-import { content, cutoutImage, profile, type Locale } from "../../data/content";
+import { content, cutoutImage, profile, whatsappLink, type Locale } from "../../data/content";
 import "../../styles/hero.css";
 
 type Props = { lang: Locale };
@@ -104,22 +104,19 @@ const fallback = profile.photos.portrait;
           </div>
         </div>
 
-        <div class="hero-chip-pos hero-chip-a" data-parallax="26" aria-hidden="true">
+        <div class="hero-chip-pos hero-chip-a" data-parallax="26">
           <div data-drift>
-            <span class="hero-chip" data-in="chip" style="--d: 0.9s"><span class="ok">✓</span>{h.chips.ci}</span>
+            <a class="hero-chip" href={`/${lang}/contact/`} data-in="chip" style="--d: 0.9s"><span class="ok" aria-hidden="true">●</span>{h.chips.work}<span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="hero-chip-pos hero-chip-b" data-parallax="20" aria-hidden="true">
+        <div class="hero-chip-pos hero-chip-b" data-parallax="20">
           <div data-drift>
-            <span class="hero-chip" data-in="chip" style="--d: 1.02s">
-              {h.chips.deploy}
-              <span class="hero-dots"><i></i><i></i><i></i></span>
-            </span>
+            <a class="hero-chip" href={whatsappLink(lang)} target="_blank" rel="noopener" data-in="chip" style="--d: 1.02s">{h.chips.chat}<span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="hero-chip-pos hero-chip-c" data-parallax="16" aria-hidden="true">
+        <div class="hero-chip-pos hero-chip-c" data-parallax="16">
           <div data-drift>
-            <span class="hero-chip" data-in="chip" style="--d: 1.14s">{h.chips.langs}</span>
+            <a class="hero-chip" href={lang === "en" ? "/fr/" : "/en/"} data-in="chip" style="--d: 1.14s">{h.chips.lang}<span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

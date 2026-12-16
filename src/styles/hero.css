@@ -307,6 +307,7 @@ html:not(.dark) .hero {
 .hero-chip-pos {
   position: absolute;
   z-index: 3;
+  pointer-events: auto;
 }
 
 .hero-chip-a {
@@ -332,9 +333,8 @@ html:not(.dark) .hero {
   padding: 9px 14px;
   border-radius: 9999px;
   white-space: nowrap;
-  font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 13px;
+  font-weight: 500;
   color: rgb(var(--fg));
   background: rgb(var(--surface) / 0.88);
   border: 1px solid rgb(var(--fg) / 0.1);
@@ -352,35 +352,15 @@ html:not(.dark) .hero {
   color: rgb(var(--live));
 }
 
-.hero-dots {
-  display: inline-flex;
-  gap: 3px;
+a.hero-chip {
+  text-decoration: none;
+  transition: translate 0.4s ease, border-color 0.4s ease;
 }
 
-.hero-dots i {
-  width: 3px;
-  height: 3px;
-  border-radius: 9999px;
-  background: currentColor;
-  animation: hero-dots 1.2s ease-in-out infinite;
-}
-
-.hero-dots i:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.hero-dots i:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-@keyframes hero-dots {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
+a.hero-chip:hover,
+a.hero-chip:focus-visible {
+  translate: 0 -3px;
+  border-color: rgb(var(--fg) / 0.45);
 }
 
 /* ---- Entrance. Pure CSS, so the headline never waits for JavaScript (good for the first paint).
@@ -530,8 +510,8 @@ html:not(.dark) .hero {
   }
 
   .hero-chip {
-    font-size: 10px;
-    padding: 6px 10px;
+    font-size: 12px;
+    padding: 9px 12px;
     gap: 6px;
   }
 
@@ -562,8 +542,4 @@ html:not(.dark) .hero {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-dot::after,
-  .hero-dots i {
-    animation: none;
-  }
-}
+  .hero-dot::after,}

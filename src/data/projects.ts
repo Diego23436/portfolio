@@ -85,8 +85,8 @@ const allProjects: readonly Project[] = [
     categories: ["saas", "team", "devops"],
     roleShort: { en: "Lead · team of 3", fr: "Lead · équipe de 3" },
     role: {
-      en: "Internship project at Fast and Sure Travel. Lead developer in a team of 3: architecture, data model, auth, audit log, subscriptions, server and domain.",
-      fr: "Projet de stage chez Fast and Sure Travel. Développeur principal dans une équipe de 3 : architecture, modèle de données, authentification, journal d'audit, abonnements, serveur et domaine.",
+      en: "Team lead during my internship at Fast and Sure Travel. I worked on the design, database, login, subscriptions and server.",
+      fr: "Chef d'équipe pendant mon stage chez Fast and Sure Travel. J'ai travaillé sur la conception, la base de données, la connexion, les abonnements et le serveur.",
     },
     team: { en: "Team of 3", fr: "Équipe de 3" },
     confidential: true,
@@ -94,40 +94,33 @@ const allProjects: readonly Project[] = [
     // TODO: ask Forlan for the status (In production / Beta / In development).
     status: "live",
     problem: {
-      en: "Phone, laptop and accessory shops in Cameroon track stock, sales, trade-ins and repairs on paper or in Excel. They lose items and money.",
-      fr: "Les boutiques de téléphones, d'ordinateurs et d'accessoires au Cameroun suivent stock, ventes, reprises et réparations sur papier ou Excel. Elles perdent des articles et de l'argent.",
+      en: "Many phone and computer shops track stock and sales on paper or in Excel.",
+      fr: "Beaucoup de boutiques de téléphones et d'ordinateurs suivent stock et ventes sur papier ou Excel.",
     },
     solution: {
-      en: "One multi-tenant platform for many shops, each with separate data: stock, sales, trade-ins, returns, repairs and subscriptions.",
-      fr: "Une plateforme multi-tenant pour plusieurs boutiques, chacune avec ses données séparées : stock, ventes, reprises, retours, réparations et abonnements.",
+      en: "One platform where each shop manages its stock, sales and repairs.",
+      fr: "Une plateforme où chaque boutique gère son stock, ses ventes et ses réparations.",
     },
     result: {
-      en: "Deployed on a Hostinger VPS with its own domain, stocky.host. Built from a 28-ticket board by three developers.",
-      fr: "Déployé sur un VPS Hostinger avec son propre domaine, stocky.host. Construit à trois à partir d'un tableau de 28 tickets.",
+      en: "Online at stocky.host.",
+      fr: "En ligne sur stocky.host.",
     },
     highlights: {
       en: [
-        "Multi-tenant design: separate data for each shop",
-        "Audit log and SaaS subscriptions",
-        "28 tickets on a GitHub Projects board",
-        "Built with Claude Code builder and reviewer agents",
+        "Each shop keeps its own data",
+        "Sales, trade-ins, returns and repairs",
+        "Shop subscriptions",
+        "Built by a team of 3",
       ],
       fr: [
-        "Conception multi-tenant : données séparées par boutique",
-        "Journal d'audit et abonnements SaaS",
-        "28 tickets sur un tableau GitHub Projects",
-        "Construit avec des agents Claude Code constructeur et relecteur",
+        "Chaque boutique garde ses données",
+        "Ventes, reprises, retours et réparations",
+        "Abonnements des boutiques",
+        "Construit à trois",
       ],
     },
-    // Draft text, based on the facts above. Forlan to review.
-    learning: {
-      en: "A shared ticket board and a data model drawn first kept three developers moving fast. A real server and domain showed me what done means.",
-      fr: "Un tableau de tickets partagé et un modèle de données dessiné d'abord ont gardé trois développeurs rapides. Un vrai serveur avec un domaine m'a montré ce que « terminé » veut dire.",
-    },
-    metrics: [
-      { value: "28", label: { en: "tickets on the board", fr: "tickets sur le tableau" } },
-      { value: "3", label: { en: "developers", fr: "développeurs" } },
-    ],
+    learning: null,
+    metrics: [{ value: "3", label: { en: "developers", fr: "développeurs" } }],
     architecture: {
       nodes: [
         { id: "browser", label: { en: "Browser", fr: "Navigateur" }, icon: "lucide:monitor", x: 0, y: 28 },
@@ -168,52 +161,51 @@ const allProjects: readonly Project[] = [
       fr: "Des documents officiels commandés en ligne. L'équivalence de diplôme en est le service phare.",
     },
     kind: { en: "Document services marketplace", fr: "Marketplace de services de documents" },
-    tag: { en: "Client · Solo", fr: "Client · Seul" },
+    tag: {
+      en: "Client · Freelance",
+      fr: "Client · Freelance",
+    },
     year: "2026",
     categories: ["client", "saas"],
-    roleShort: { en: "Solo · full-stack", fr: "Solo · full-stack" },
-    role: {
-      en: "Solo developer, for a client.",
-      fr: "Développeur unique, pour un client.",
+    roleShort: {
+      en: "Freelance · full-stack",
+      fr: "Freelance · full-stack",
     },
-    team: { en: "Solo", fr: "Seul" },
+    role: {
+      en: "Freelance developer, for a client.",
+      fr: "Développeur freelance, pour un client.",
+    },
+    team: null,
     confidential: false,
     status: "live",
     problem: {
-      en: "People who need official documents (legalisation, certified translation, diploma equivalence) run between offices and get no clear tracking.",
-      fr: "Ceux qui ont besoin de documents officiels (légalisation, traduction certifiée, équivalence de diplôme) courent entre les bureaux sans suivi clair.",
+      en: "Getting official documents means going from office to office.",
+      fr: "Obtenir des documents officiels oblige à courir d'un bureau à l'autre.",
     },
     solution: {
-      en: "A bilingual FR/EN marketplace with cart, checkout and a payment handoff on WhatsApp. Every order has a UUID and a readable reference.",
-      fr: "Une marketplace bilingue FR/EN avec panier, paiement et transfert vers WhatsApp. Chaque commande a un UUID et une référence lisible.",
+      en: "Customers order online in French or English, then pay through WhatsApp.",
+      fr: "Les clients commandent en ligne en français ou en anglais, puis paient via WhatsApp.",
     },
     result: {
-      en: "Online at oasisdocu.com, on an 8-entity data model, with a GSAP motion-design promo video.",
-      fr: "En ligne sur oasisdocu.com, sur un modèle de 8 entités, avec une vidéo promo en motion design GSAP.",
+      en: "Online at oasisdocu.com.",
+      fr: "En ligne sur oasisdocu.com.",
     },
     highlights: {
       en: [
-        "8-entity data model, drawn as an ERD first",
-        "UUID plus a human-readable reference on every order",
-        "Cart, checkout and WhatsApp payment handoff",
-        "Motion-design promo video made with GSAP",
+        "Order online in French or English",
+        "Each order has its own reference",
+        "Payment arranged on WhatsApp",
+        "A short promo video",
       ],
       fr: [
-        "Modèle de 8 entités, dessiné d'abord en ERD",
-        "UUID et référence lisible sur chaque commande",
-        "Panier, paiement et transfert vers WhatsApp",
-        "Vidéo promo en motion design réalisée avec GSAP",
+        "Commande en ligne en français ou anglais",
+        "Chaque commande a sa référence",
+        "Paiement organisé sur WhatsApp",
+        "Une courte vidéo promo",
       ],
     },
-    // Draft text, based on the facts above. Forlan to review.
-    learning: {
-      en: "Drawing the 8-entity model before any screen kept the cart and the orders simple.",
-      fr: "Dessiner le modèle de 8 entités avant tout écran a gardé le panier et les commandes simples.",
-    },
-    metrics: [
-      { value: "8", label: { en: "entities in the ERD", fr: "entités dans l'ERD" } },
-      { value: "2", label: { en: "languages, FR and EN", fr: "langues, FR et EN" } },
-    ],
+    learning: null,
+    metrics: [{ value: "2", label: { en: "languages, FR and EN", fr: "langues, FR et EN" } }],
     architecture: {
       nodes: [
         { id: "browser", label: { en: "Browser", fr: "Navigateur" }, icon: "lucide:monitor", x: 0, y: 30 },
@@ -254,44 +246,40 @@ const allProjects: readonly Project[] = [
     // TODO: team size, to write "Backend · team of N".
     roleShort: { en: "Backend · team project", fr: "Backend · projet d'équipe" },
     role: {
-      en: "Backend developer in a team, on the NestJS API (ek-api). Team project: I did not build the whole platform.",
-      fr: "Développeur backend dans une équipe, sur l'API NestJS (ek-api). Projet d'équipe : je n'ai pas construit toute la plateforme.",
+      en: "Backend developer in a team. I worked on the API, not the whole platform.",
+      fr: "Développeur backend dans une équipe. J'ai travaillé sur l'API, pas sur toute la plateforme.",
     },
     team: { en: "Team project", fr: "Projet d'équipe" },
     confidential: true,
     privateLabel: { en: "Team project · code private", fr: "Projet d'équipe · code privé" },
     status: "building",
     problem: {
-      en: "Laundry businesses with several branches cannot follow orders, staff and prices across branches.",
-      fr: "Les pressings avec plusieurs agences ne peuvent pas suivre commandes, personnel et prix d'une agence à l'autre.",
+      en: "Laundries with several branches find it hard to follow orders, staff and prices.",
+      fr: "Les pressings à plusieurs agences ont du mal à suivre commandes, personnel et prix.",
     },
     solution: {
-      en: "A mobile app, a web admin and an API with 4 roles: customer, agency staff, agency manager and administrator.",
-      fr: "Une application mobile, une administration web et une API avec 4 rôles : client, personnel d'agence, responsable d'agence et administrateur.",
+      en: "A mobile app and a web dashboard for customers, staff and managers.",
+      fr: "Une application mobile et un tableau de bord web pour clients, personnel et responsables.",
     },
     result: {
-      en: "My tickets were delivered with tests: customer profile with addresses, catalogue service combinations, sales counting. Quality gates stayed green.",
-      fr: "Mes tickets réalisés avec leurs tests : profil client avec adresses, combinaisons de services du catalogue, comptage des ventes. Quality gates au vert.",
+      en: "I built customer profiles and addresses, service options and sales counts.",
+      fr: "J'ai développé les profils clients et adresses, les options de service et le comptage des ventes.",
     },
     highlights: {
       en: [
-        "Ticket-based sprints on a self-hosted GitLab",
-        "Rebase, then merge request, then review",
-        "CI pipelines and a SonarQube quality gate",
-        "Tests written with every feature",
+        "Customer profiles and addresses",
+        "Laundry service options",
+        "Sales counting",
+        "Tests for my features",
       ],
       fr: [
-        "Sprints par tickets sur un GitLab auto-hébergé",
-        "Rebase, puis merge request, puis revue",
-        "Pipelines CI et quality gate SonarQube",
-        "Tests écrits avec chaque fonctionnalité",
+        "Profils clients et adresses",
+        "Options de service du pressing",
+        "Comptage des ventes",
+        "Des tests pour mes fonctionnalités",
       ],
     },
-    // Draft text, based on the facts above. Forlan to review.
-    learning: {
-      en: "A strict process taught me small changes, rebase before review, and trust in the pipeline.",
-      fr: "Un processus strict m'a appris les petits changements, le rebase avant la revue et la confiance dans le pipeline.",
-    },
+    learning: null,
     metrics: [
       { value: "4", label: { en: "user roles", fr: "rôles utilisateur" } },
       { value: "3", label: { en: "apps: mobile, web, API", fr: "applis : mobile, web, API" } },
@@ -330,52 +318,46 @@ const allProjects: readonly Project[] = [
     tier: "main",
     title: "SmartQueue",
     hook: {
-      en: "Smart queue system in microservices. I framed the project and led a team of 4.",
-      fr: "File d'attente intelligente en microservices. J'ai cadré le projet et dirigé une équipe de 4.",
+      en: "A smart queue system. I led a team of 4.",
+      fr: "Un système de file d'attente. J'ai dirigé une équipe de 4.",
     },
-    kind: { en: "Smart queue system (Devops003)", fr: "Système de file d'attente (Devops003)" },
+    kind: {
+      en: "Smart queue system",
+      fr: "Système de file d'attente",
+    },
     tag: { en: "DevOps · Team of 4", fr: "DevOps · Équipe de 4" },
     year: "2026",
     categories: ["devops", "team"],
     roleShort: { en: "Lead · team of 4", fr: "Lead · équipe de 4" },
     role: {
-      en: "Project formulator and admin of a 4-member DevOps group. I defined the problem, split the work into tickets, ran code reviews and unblocked teammates.",
-      fr: "Formulateur du projet et administrateur d'un groupe DevOps de 4 membres. J'ai défini le problème, découpé le travail en tickets, mené les revues de code et débloqué mes coéquipiers.",
+      en: "Team lead. I planned the project, shared out the tasks and reviewed the code.",
+      fr: "Chef d'équipe. J'ai préparé le projet, réparti les tâches et relu le code.",
     },
     team: { en: "Team of 4", fr: "Équipe de 4" },
     confidential: false,
     status: "building",
     problem: {
-      en: "Queues in clinics, banks and town halls are long and unfair.",
-      fr: "Les files d'attente dans les cliniques, les banques et les mairies sont longues et injustes.",
+      en: "Queues in clinics and banks are often long.",
+      fr: "Les files d'attente dans les cliniques et les banques sont souvent longues.",
     },
     solution: {
-      en: "A ticket-based smart queue built as microservices: small independent services, each doing one job.",
-      fr: "Une file d'attente à tickets construite en microservices : de petits services indépendants, chacun avec une seule mission.",
+      en: "A ticket system that manages who is next.",
+      fr: "Un système de tickets qui gère l'ordre de passage.",
     },
-    result: {
-      en: "A lighter setup than full Kubernetes, chosen so the team of 4 could deliver.",
-      fr: "Une configuration plus légère que Kubernetes complet, choisie pour que l'équipe de 4 puisse aller au bout.",
-    },
+    result: null,
     highlights: {
       en: [
-        "Microservices: small services, one job each",
-        "DevOps focus: containers, a pipeline, deployment",
-        "Work split into tickets, checked in code review",
-        "Lighter than Kubernetes on purpose, so we could deliver",
+        "Team of 4",
+        "Ticket-based queue",
+        "Built as small separate services",
       ],
       fr: [
-        "Microservices : de petits services, une mission chacun",
-        "Accent DevOps : conteneurs, pipeline, déploiement",
-        "Travail découpé en tickets, vérifié en revue de code",
-        "Plus léger que Kubernetes, pour aller au bout",
+        "Équipe de 4",
+        "File d'attente à tickets",
+        "De petits services séparés",
       ],
     },
-    // Draft text, based on the facts above. Forlan to review.
-    learning: {
-      en: "Leading is mostly scope. A setup the team can finish beats a heavy one nobody finishes.",
-      fr: "Diriger, c'est surtout tenir le périmètre. Une configuration que l'équipe peut finir vaut mieux qu'une lourde que personne ne termine.",
-    },
+    learning: null,
     metrics: [{ value: "4", label: { en: "team members", fr: "membres d'équipe" } }],
     // TODO: ask Forlan for the real stack. Labels are generic until then.
     architecture: {
@@ -423,10 +405,13 @@ const allProjects: readonly Project[] = [
     year: null,
     categories: ["client"],
     // TODO: team size (solo or team of N) to complete the role.
-    roleShort: { en: "Full-stack", fr: "Full-stack" },
+    roleShort: {
+      en: "Freelance · full-stack",
+      fr: "Freelance · full-stack",
+    },
     role: {
-      en: "Full-stack developer, for a client.",
-      fr: "Développeur full-stack, pour un client.",
+      en: "Freelance developer, for a client.",
+      fr: "Développeur freelance, pour un client.",
     },
     // TODO: confirm the team size.
     team: null,
@@ -459,8 +444,8 @@ const allProjects: readonly Project[] = [
     tier: "more",
     title: "PDV Leadex National Quiz",
     hook: {
-      en: "GCE exam practice and timed exams, with student, teacher and admin roles.",
-      fr: "Entraînement aux examens GCE et épreuves chronométrées, avec rôles élève, enseignant et admin.",
+      en: "Practice and timed GCE exams for students and teachers.",
+      fr: "Entraînement et examens GCE chronométrés pour élèves et enseignants.",
     },
     kind: { en: "GCE exam-practice quiz platform", fr: "Plateforme de quiz d'entraînement au GCE" },
     tag: { en: "Education", fr: "Éducation" },
@@ -469,8 +454,8 @@ const allProjects: readonly Project[] = [
     // TODO: team size (solo or team of N) to complete the role.
     roleShort: { en: "Full-stack", fr: "Full-stack" },
     role: {
-      en: "Full-stack developer. I also wrote its Roles & Capabilities Guide.",
-      fr: "Développeur full-stack. J'ai aussi rédigé son Guide des rôles et capacités.",
+      en: "Full-stack developer.",
+      fr: "Développeur full-stack.",
     },
     // TODO: confirm the team size.
     team: null,
@@ -486,8 +471,14 @@ const allProjects: readonly Project[] = [
     },
     result: null,
     highlights: {
-      en: ["Practice mode and timed exams", "3 roles: Student, Teacher, Administrator", "I also wrote its formal Roles & Capabilities Guide"],
-      fr: ["Mode entraînement et examens chronométrés", "3 rôles : élève, enseignant, administrateur", "J'ai aussi rédigé son Guide formel des rôles et capacités"],
+      en: [
+        "Practice mode and timed exams",
+        "Accounts for students, teachers and admins",
+      ],
+      fr: [
+        "Mode entraînement et examens chronométrés",
+        "Comptes élèves, enseignants et admins",
+      ],
     },
     learning: null,
     metrics: [{ value: "3", label: { en: "user roles", fr: "rôles utilisateur" } }],
@@ -510,19 +501,22 @@ const allProjects: readonly Project[] = [
     tier: "more",
     title: "Clinique La Bienveillance",
     hook: {
-      en: "Bilingual FR/EN clinic website. I led the front-end with 3 developers.",
-      fr: "Site de clinique bilingue FR/EN. J'ai dirigé le front-end avec 3 développeurs.",
+      en: "A website for a clinic, in French and English.",
+      fr: "Le site d'une clinique, en français et en anglais.",
     },
     kind: { en: "Clinic showcase website", fr: "Site vitrine de clinique" },
     tag: { en: "Website", fr: "Site web" },
     year: null,
-    categories: ["client", "team"],
-    roleShort: { en: "Front-end lead · team of 3", fr: "Lead front-end · équipe de 3" },
-    role: {
-      en: "Front-end lead, team of 3. Each developer owned separate pages to avoid Git conflicts. I wrote the specification in English and French.",
-      fr: "Responsable front-end, équipe de 3. Chaque développeur avait ses pages pour éviter les conflits Git. J'ai rédigé le cahier des charges en anglais et en français.",
+    categories: ["client"],
+    roleShort: {
+      en: "Freelance · full-stack",
+      fr: "Freelance · full-stack",
     },
-    team: { en: "Team of 3 developers", fr: "Équipe de 3 développeurs" },
+    role: {
+      en: "Freelance developer. I built the whole website on my own.",
+      fr: "Développeur freelance. J'ai construit tout le site seul.",
+    },
+    team: null,
     confidential: false,
     status: "live",
     problem: null,
@@ -530,21 +524,16 @@ const allProjects: readonly Project[] = [
     result: null,
     highlights: {
       en: [
-        "Bilingual FR/EN website",
-        "Separate pages per developer, no Git conflicts",
-        "Specification written in English and French",
+        "French and English versions",
+        "Built on my own",
       ],
       fr: [
-        "Site bilingue FR/EN",
-        "Pages séparées par développeur, sans conflits Git",
-        "Cahier des charges rédigé en anglais et en français",
+        "Versions française et anglaise",
+        "Construit seul",
       ],
     },
     learning: null,
-    metrics: [
-      { value: "2", label: { en: "languages, FR and EN", fr: "langues, FR et EN" } },
-      { value: "3", label: { en: "developers", fr: "développeurs" } },
-    ],
+    metrics: [{ value: "2", label: { en: "languages, FR and EN", fr: "langues, FR et EN" } }],
     architecture: null,
     stack: ["React", "Vite", "CSS"],
     stackIcons: ["simple-icons:react", "simple-icons:vite", "simple-icons:css"],
@@ -562,41 +551,44 @@ const allProjects: readonly Project[] = [
     tier: "more",
     title: "Auto Engineering Services",
     hook: {
-      en: "Website for a car garage in Douala, moved from WordPress to free static hosting.",
-      fr: "Site d'un garage automobile à Douala, passé de WordPress à un hébergement statique gratuit.",
+      en: "A website for a car garage in Douala.",
+      fr: "Le site d'un garage automobile à Douala.",
     },
     kind: { en: "Car garage website", fr: "Site de garage automobile" },
     tag: { en: "Website", fr: "Site web" },
     year: "2026",
     categories: ["client"],
-    roleShort: { en: "Solo · web developer", fr: "Solo · développeur web" },
-    role: {
-      en: "Solo developer, for a client. I first built the site with WordPress, then rebuilt it as a static site so the client stops paying for hosting.",
-      fr: "Développeur unique, pour un client. J'ai d'abord construit le site avec WordPress, puis je l'ai refait en site statique pour que le client ne paie plus d'hébergement.",
+    roleShort: {
+      en: "Freelance · full-stack",
+      fr: "Freelance · full-stack",
     },
-    team: { en: "Solo", fr: "Solo" },
+    role: {
+      en: "Freelance developer, for a client.",
+      fr: "Développeur freelance, pour un client.",
+    },
+    team: null,
     confidential: false,
     status: "live",
-    problem: {
-      en: "The garage paid for WordPress hosting to keep a simple showcase website online.",
-      fr: "Le garage payait un hébergement WordPress pour garder en ligne un simple site vitrine.",
-    },
-    solution: {
-      en: "I rebuilt it as a static site, hosted for free on Cloudflare Pages.",
-      fr: "Je l'ai refait en site statique, hébergé gratuitement sur Cloudflare Pages.",
-    },
+    problem: null,
+    solution: null,
     // TODO: a real result (visits, requests, savings) if the client shares one.
     result: null,
     highlights: {
-      en: ["First version built with WordPress", "Rebuilt as a static site", "Hosted for free on Cloudflare Pages"],
-      fr: ["Première version construite avec WordPress", "Refait en site statique", "Hébergé gratuitement sur Cloudflare Pages"],
+      en: [
+        "Website for a garage in Douala",
+        "Hosted on Cloudflare Pages",
+      ],
+      fr: [
+        "Site d'un garage à Douala",
+        "Hébergé sur Cloudflare Pages",
+      ],
     },
     learning: null,
     metrics: [],
     architecture: null,
     // TODO: the tools used for the static version (plain HTML/CSS, a framework...).
-    stack: ["WordPress", "Cloudflare Pages"],
-    stackIcons: ["simple-icons:wordpress", "simple-icons:cloudflarepages"],
+    stack: ["Cloudflare Pages"],
+    stackIcons: ["simple-icons:cloudflarepages"],
     frameUrl: "autoengineeringservices.com",
     image: "/images/projects/auto-engineering-services.webp",
     imageAlt: {
