@@ -15,6 +15,7 @@ const { project, lang, variant = "card", eager = false, sizes } = Astro.props;
 const t = content[lang];
 const href = `/${lang}/projects/${project.slug}/`;
 const live = project.status === "live" && project.demoUrl;
+const goLabel = live ? (project.cta?.[lang] ?? t.actions.viewLive) : t.buildingPage.progress;
 const big = variant === "feature" || variant === "wide";
 ---
 
@@ -35,7 +36,7 @@ const big = variant === "feature" || variant === "wide";
         live ? (
           <span class="tile-live">
             <i aria-hidden="true"></i>
-            {t.projects.live}
+            {project.statusLabel?.[lang] ?? t.projects.live}
           </span>
         ) : (
           <span class="tile-building">{t.projects.building}</span>
@@ -52,9 +53,9 @@ const big = variant === "feature" || variant === "wide";
       href={live ? project.demoUrl : `/${lang}/building/${project.slug}/`}
       target={live ? "_blank" : undefined}
       rel={live ? "noopener" : undefined}
-      aria-label={`${live ? t.actions.viewLive : t.buildingPage.progress}: ${project.title}`}
+      aria-label={`${goLabel}: ${project.title}`}
     >
-      {live ? t.actions.viewLive : t.buildingPage.progress} <span aria-hidden="true">↗</span>
+      {goLabel} <span aria-hidden="true">↗</span>
     </a>
   </div>
   <span class="tile-arrow" aria-hidden="true">↗</span>

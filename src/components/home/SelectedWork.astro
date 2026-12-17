@@ -18,7 +18,7 @@ const sizes = ["(min-width: 1024px) 62vw, 92vw", "(min-width: 1024px) 30vw, (min
     <a class="sec-link" href={`/${lang}/projects/`}>{t.projects.all} →</a>
   </div>
   <div class="bento bento--live">
-    {liveProjects.map((project, index) => <ProjectTile project={project} lang={lang} variant={variants[index] ?? "card"} sizes={sizes[index === 0 ? 0 : 1]} />)}
+    {liveProjects.slice(0, 5).map((project, index) => <ProjectTile project={project} lang={lang} variant={variants[index] ?? "card"} sizes={sizes[index === 0 ? 0 : 1]} />)}
   </div>
   <p class="see-all">
     <a class="btn btn--ghost" href={`/${lang}/projects/`}>{t.projects.seeAll} <span aria-hidden="true">→</span></a>

@@ -1,6 +1,6 @@
 export type Localized<T = string> = { en: T; fr: T };
 
-export type Category = "saas" | "client" | "team" | "devops";
+export type Category = "saas" | "client" | "team" | "devops" | "app";
 
 export type ArchNode = {
   id: string;
@@ -65,6 +65,10 @@ export type Project = {
   imageAlt: Localized;
   repoUrl: string | null;
   demoUrl: string | null;
+  /** Label of the main button when it is not "Go live" (for example an app on GitHub). */
+  cta?: Localized | null;
+  /** Status word when it is not "Live" (for example a release candidate). */
+  statusLabel?: Localized | null;
 };
 
 const same = (value: string): Localized => ({ en: value, fr: value });
@@ -151,6 +155,53 @@ const allProjects: readonly Project[] = [
     repoUrl: null,
     // stocky.host answered 200 on 2026-11-22.
     demoUrl: "https://stocky.host",
+  },
+  {
+    slug: "bix",
+    tier: "main",
+    title: "Bix",
+    hook: { en: "A screen recorder for Windows, with a built-in video editor.", fr: "Un enregistreur d'écran pour Windows, avec un éditeur vidéo intégré." },
+    kind: { en: "Windows desktop app", fr: "Application de bureau Windows" },
+    tag: { en: "Desktop app · 2026", fr: "Application · 2026" },
+    year: "2026",
+    categories: ["app"],
+    roleShort: { en: "Personal project", fr: "Projet personnel" },
+    role: { en: "I designed and built Bix on my own.", fr: "J'ai conçu et construit Bix seul." },
+    team: null,
+    confidential: false,
+    status: "live",
+    problem: null,
+    solution: { en: "Record a screen, a window or a region, with system sound, microphone and camera bubble. Then edit in Bix Studio and export MP4, MP3 or GIF.", fr: "Enregistrez un écran, une fenêtre ou une zone, avec le son du système, le micro et une bulle caméra. Puis montez dans Bix Studio et exportez en MP4, MP3 ou GIF." },
+    result: { en: "Version 1.0.0-rc.1 is ready, with a Windows installer.", fr: "La version 1.0.0-rc.1 est prête, avec un installateur Windows." },
+    highlights: {
+      en: [
+        "Records a screen, a window or a region you draw",
+        "Bix Studio: cut, re-record a voice, add music, text and blur",
+        "Brings back a recording after a crash or power cut",
+        "Includes a 30-minute recording test",
+      ],
+      fr: [
+        "Enregistre un écran, une fenêtre ou une zone dessinée",
+        "Bix Studio : couper, refaire une voix, ajouter musique, texte et flou",
+        "Récupère un enregistrement après un plantage ou une coupure",
+        "Inclut un test d'enregistrement de 30 minutes",
+      ],
+    },
+    learning: null,
+    metrics: [
+      { value: "3", label: { en: "ways to record", fr: "façons d'enregistrer" } },
+      { value: "3", label: { en: "export formats", fr: "formats d'export" } },
+    ],
+    architecture: null,
+    stack: ["Electron", "React", "TypeScript", "Tailwind CSS", "FFmpeg"],
+    stackIcons: ["simple-icons:electron", "simple-icons:react", "simple-icons:typescript"],
+    frameUrl: null,
+    image: "/images/projects/bix.webp",
+    imageAlt: { en: "Bix Studio, the video editor: a timeline with video, voice and system sound tracks, and a title being edited", fr: "Bix Studio, l'éditeur vidéo : une timeline avec les pistes vidéo, voix et son système, et un titre en cours de modification" },
+    repoUrl: "https://github.com/Diego23436/bix",
+    demoUrl: "https://github.com/Diego23436/bix",
+    cta: { en: "View on GitHub", fr: "Voir sur GitHub" },
+    statusLabel: { en: "Release candidate", fr: "Version candidate" },
   },
   {
     slug: "oasis-doc",
@@ -603,6 +654,7 @@ const allProjects: readonly Project[] = [
 /** Display order: finished (live) projects first, then the ones still being built. */
 const order = [
   "stocky",
+  "bix",
   "oasis-doc",
   "pdv-leadex-quiz",
   "clinique-la-bienveillance",

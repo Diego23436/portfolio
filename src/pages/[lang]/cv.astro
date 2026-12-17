@@ -35,7 +35,7 @@ const picks = (["frontend", "backend", "data", "devops"] as const).map((id) => {
 }).filter((g) => g.items.length > 0);
 const site = profile.siteUrl.replace("https://", "");
 const github = profile.github.replace("https://", "");
-const live = projects.filter((p) => p.demoUrl);
+const live = projects.filter((p) => p.demoUrl && !p.demoUrl.includes("github.com"));
 const demoHost = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const photo = "/images/profile/about.webp";
 ---

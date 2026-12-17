@@ -23,7 +23,8 @@ const d = t.projectDetail;
 
 // Values only, in this order: role (it already holds the team) · year · status. Unknown ones are left out.
 const live = project.status === "live" && project.demoUrl;
-const meta = [project.roleShort[lang], project.year, live ? t.projects.live : t.projects.building].filter(Boolean) as string[];
+const goLabel = live ? (project.cta?.[lang] ?? t.actions.viewLive) : t.buildingPage.progress;
+const meta = [project.roleShort[lang], project.year, live ? (project.statusLabel?.[lang] ?? t.projects.live) : t.projects.building].filter(Boolean) as string[];
 const goLive = live ? project.demoUrl! : `/${lang}/building/${project.slug}/`;
 
 // Gallery: every real screenshot of the project (desktop, phone, full page, then manual shots).
@@ -76,16 +77,16 @@ const sections = [
         {
           live ? (
             <a class="btn" href={goLive} target="_blank" rel="noopener">
-              {live ? t.actions.viewLive : t.buildingPage.progress} ↗
+              {goLabel} ↗
             </a>
           ) : (
             <a class="btn" href={goLive}>
-              {live ? t.actions.viewLive : t.buildingPage.progress} →
+              {goLabel} →
             </a>
           )
         }
         {
-          !project.confidential && project.repoUrl && (
+          !project.confidential && project.repoUrl && project.repoUrl !== project.demoUrl && (
             <a class="btn btn--ghost" href={project.repoUrl} target="_blank" rel="noreferrer">
               {t.actions.viewRepo} ↗
             </a>

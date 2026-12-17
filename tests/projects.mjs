@@ -9,9 +9,9 @@ const shots = process.env.SHOTS || "tests/out";
 fs.mkdirSync(shots, { recursive: true });
 const out = [];
 const check = (name, ok, extra = "") => out.push(`${ok ? "PASS" : "FAIL"}  ${name} ${ok ? "" : extra}`);
-const LIVE = ["stocky", "oasis-doc", "pdv-leadex-quiz", "clinique-la-bienveillance", "auto-engineering-services"];
+const LIVE = ["stocky", "bix", "oasis-doc", "pdv-leadex-quiz", "clinique-la-bienveillance", "auto-engineering-services"];
 const BUILDING = ["easy-klin", "smartqueue", "oasis-management"];
-const HOSTS = ["stocky.host", "oasisdocu.com", "leadexquizapp.online", "cliniquelabienveillance.com", "autoengineeringservices.com"];
+const HOSTS = ["stocky.host", "github.com/Diego23436/bix", "oasisdocu.com", "leadexquizapp.online", "cliniquelabienveillance.com", "autoengineeringservices.com"];
 
 const b = await chromium.launch();
 const sizes = {
@@ -35,7 +35,7 @@ for (const [size, opts] of Object.entries(sizes)) {
       const see = document.querySelector("#work .see-all a");
       return { slugs: tiles.map((t) => t.dataset.slug), live: tiles.every((t) => t.dataset.status === "live" && t.querySelector(".tile-live i")), see: see?.getAttribute("href"), first: tiles[0]?.classList.contains("tile--feature") };
     });
-    check(`${tag} home: only the 5 live projects, in order`, JSON.stringify(home.slugs) === JSON.stringify(LIVE), JSON.stringify(home.slugs));
+    check(`${tag} home: only the 5 live projects, in order`, JSON.stringify(home.slugs) === JSON.stringify(LIVE.slice(0, 5)), JSON.stringify(home.slugs));
     check(`${tag} home: every card has the lime live dot, Stocky is the big card`, home.live && home.first);
     check(`${tag} home: "See all" goes to the projects page`, home.see === `/${lang}/projects/`, home.see);
     await page.locator("#work").scrollIntoViewIfNeeded();
@@ -58,7 +58,7 @@ for (const [size, opts] of Object.entries(sizes)) {
       const lime = [...document.querySelectorAll("[data-group=building] .tile-live")].length;
       return { live: group("live"), building: group("building"), urls, priv, go, fake, badges, lime };
     });
-    check(`${tag} projects: Live section = 5 live projects`, JSON.stringify(pj.live) === JSON.stringify(LIVE), JSON.stringify(pj.live));
+    check(`${tag} projects: Live section = 6 live projects`, JSON.stringify(pj.live) === JSON.stringify(LIVE), JSON.stringify(pj.live));
     check(`${tag} projects: In progress section = 3 building projects, silver badge, no lime`, JSON.stringify(pj.building) === JSON.stringify(BUILDING) && pj.badges === 3 && pj.lime === 0);
     check(`${tag} projects: address bars show the real domains`, JSON.stringify(pj.urls) === JSON.stringify(HOSTS), JSON.stringify(pj.urls));
     check(`${tag} projects: building frames show a lock + private, no fake nkforlan.tech URL`, pj.priv && !pj.fake);
